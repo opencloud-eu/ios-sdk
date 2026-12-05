@@ -43,6 +43,9 @@ static OCUploadInfoTask OCUploadInfoTaskCreate = @"create";
 static OCUploadInfoTask OCUploadInfoTaskHead = @"head";
 static OCUploadInfoTask OCUploadInfoTaskUpload = @"upload";
 
+static const NSTimeInterval OCConnectionDirectUploadMinimumTimeout = 60.0; // The default request timeout (in seconds), which is never undercut
+static const double OCConnectionDirectUploadMinimumBytesPerSecond = 32.0 * 1024.0; // Slowest average transfer speed a direct upload still completes at before its timeout is reached
+
 static uint64_t OCConnectionMemoryFootprint(void)
 {
 	task_vm_info_data_t vmInfo;
@@ -150,6 +153,20 @@ static uint64_t OCConnectionMemoryFootprint(void)
 	{
 		// Instantiate from OCItem
 		parentTusHeader = [[OCTUSHeader alloc] initWithTUSInfo:newParentDirectory.tusInfo];
+	}
+	else
+	{
+		// The item carries no TUS info. That does not mean the folder lacks TUS support: an item
+		// only receives TUS info when the folder itself was the target of the PROPFIND, so items
+		// taken from the listing of a parent folder (or restored from the database after one)
+		// come without it. Fall back to what the server advertises in its capabilities.
+		OCTUSHeader *capabilitiesTusHeader;
+
+		if ((capabilitiesTusHeader = self.capabilities.tusCapabilitiesHeader) != nil)
+		{
+			// Instantiate from capabilities (as a separate instance, since the capabilities' header is shared)
+			parentTusHeader = [[OCTUSHeader alloc] initWithTUSInfo:capabilitiesTusHeader.info];
+		}
 	}
 
 	if ((_delegate != nil) && ([_delegate respondsToSelector:@selector(connection:tusHeader:forChildrenOf:)]))
@@ -856,6 +873,16 @@ static uint64_t OCConnectionMemoryFootprint(void)
 		request.bodyURL = sourceURL;
 		request.forceCertificateDecisionDelegation = YES;
 		request.actionTrackingID = actionTrackingID;
+
+		// Extend timeout for files that can't be transferred within the default timeout: the whole
+		// file is sent in this one request, and requests were seen to be cancelled on reaching the
+		// timeout while the transfer was still making progress (opencloud-eu/ios#18).
+		NSTimeInterval uploadTimeout = fileSize.doubleValue / OCConnectionDirectUploadMinimumBytesPerSecond;
+
+		if (uploadTimeout > OCConnectionDirectUploadMinimumTimeout)
+		{
+			request.customTimeout = @(uploadTimeout);
+		}
 
 		if (options[OCConnectionOptionRequiredCellularSwitchKey] != nil)
 		{

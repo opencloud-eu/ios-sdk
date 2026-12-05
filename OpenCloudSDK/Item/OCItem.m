@@ -618,6 +618,13 @@
 	{
 		self.lastUsed = item.lastUsed;
 	}
+
+	// Preserve TUS info: it is only determined when the folder itself was the target of the PROPFIND,
+	// so an item retrieved as part of the listing of its parent folder comes without it
+	if ((self.tusInfo == 0) && (item.tusInfo != 0))
+	{
+		self.tusInfo = item.tusInfo;
+	}
 }
 
 - (void)copyFilesystemMetadataFrom:(OCItem *)item
