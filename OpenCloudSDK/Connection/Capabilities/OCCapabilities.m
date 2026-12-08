@@ -515,7 +515,20 @@ static NSInteger _defaultSharingSearchMinLength = 2;
 	{
 		NSString *tusExtensionsString = OCTypedCast(self.tusCapabilities[@"extension"], NSString);
 
-		_tusExtensions = [tusExtensionsString componentsSeparatedByString:@","];
+		NSMutableArray<OCTUSExtension> *tusExtensions = [NSMutableArray new];
+
+		// Tolerate whitespace around the separators (f.ex. "creation, creation-with-upload")
+		for (NSString *extension in [tusExtensionsString componentsSeparatedByString:@","])
+		{
+			NSString *trimmedExtension = [extension stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet];
+
+			if (trimmedExtension.length > 0)
+			{
+				[tusExtensions addObject:trimmedExtension];
+			}
+		}
+
+		_tusExtensions = (tusExtensionsString != nil) ? tusExtensions : nil;
 	}
 
 	return (_tusExtensions);

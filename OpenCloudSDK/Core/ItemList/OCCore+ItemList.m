@@ -575,6 +575,7 @@ static OCHTTPRequestGroupID OCCoreItemListTaskGroupBackgroundTasks = @"backgroun
 							retrievedItem.localCopyVersionIdentifier = cacheItem.localCopyVersionIdentifier;
 							retrievedItem.downloadTriggerIdentifier = cacheItem.downloadTriggerIdentifier;
 
+							// FIXME: also compare tusInfo, so a folder's own listing stores its TUS info (uploads otherwise fall back to capabilities)
 							if (![retrievedItem.itemVersionIdentifier isEqual:cacheItem.itemVersionIdentifier] || 	// ETag or FileID mismatch
 							    ![retrievedItem.name isEqualToString:cacheItem.name] ||				// Name mismatch
 
