@@ -45,6 +45,7 @@ static OCUploadInfoTask OCUploadInfoTaskUpload = @"upload";
 
 static const NSTimeInterval OCConnectionDirectUploadMinimumTimeout = 60.0; // The default request timeout (in seconds), which is never undercut
 static const double OCConnectionDirectUploadMinimumBytesPerSecond = 32.0 * 1024.0; // Slowest average transfer speed a direct upload still completes at before its timeout is reached
+static const NSTimeInterval OCConnectionDirectUploadMaximumTimeout = 60.0 * 60.0; // Upper bound (in seconds), so that a stalled connection is still detected within a reasonable time
 
 static uint64_t OCConnectionMemoryFootprint(void)
 {
@@ -148,11 +149,13 @@ static uint64_t OCConnectionMemoryFootprint(void)
 
 	// Determine TUS info
 	OCTUSHeader *parentTusHeader = nil;
+	NSString *tusHeaderSource = @"none";
 
 	if (OCTUSIsAvailable(newParentDirectory.tusSupport))
 	{
 		// Instantiate from OCItem
 		parentTusHeader = [[OCTUSHeader alloc] initWithTUSInfo:newParentDirectory.tusInfo];
+		tusHeaderSource = @"parent item";
 	}
 	else
 	{
@@ -166,6 +169,7 @@ static uint64_t OCConnectionMemoryFootprint(void)
 		{
 			// Instantiate from capabilities (as a separate instance, since the capabilities' header is shared)
 			parentTusHeader = [[OCTUSHeader alloc] initWithTUSInfo:capabilitiesTusHeader.info];
+			tusHeaderSource = @"capabilities";
 		}
 	}
 
@@ -173,11 +177,16 @@ static uint64_t OCConnectionMemoryFootprint(void)
 	{
 		// Modify / Retrieve from delegate
 		parentTusHeader = [_delegate connection:self tusHeader:parentTusHeader forChildrenOf:newParentDirectory];
+		tusHeaderSource = [tusHeaderSource stringByAppendingString:@" + delegate"];
 	}
 
 	// Start upload
-	if ((parentTusHeader != nil) && OCTUSIsAvailable(parentTusHeader.supportFlags) && // TUS support available
-	    OCTUSIsSupported(parentTusHeader.supportFlags, OCTUSSupportExtensionCreation)) // TUS creation extension available
+	BOOL useTUS = ((parentTusHeader != nil) && OCTUSIsAvailable(parentTusHeader.supportFlags) && // TUS support available
+		       OCTUSIsSupported(parentTusHeader.supportFlags, OCTUSSupportExtensionCreation)); // TUS creation extension available
+
+	OCLog(@"Uploading %@ (%@ bytes) to %@ via %@ (TUS info source: %@, parent tusInfo: %llu, capabilities TUS: %d)", fileName, fileSize, newParentDirectory.path, (useTUS ? @"TUS" : @"single PUT"), tusHeaderSource, (unsigned long long)newParentDirectory.tusInfo, self.capabilities.tusSupported);
+
+	if (useTUS)
 	{
 		// Use TUS
 		return ([self _tusUploadFileFromURL:sourceURL withName:fileName modificationDate:modDate fileSize:fileSize checksum:checksum tusHeader:parentTusHeader to:newParentDirectory replacingItem:replacedItem options:options resultTarget:eventTarget]);
@@ -877,7 +886,7 @@ static uint64_t OCConnectionMemoryFootprint(void)
 		// Extend timeout for files that can't be transferred within the default timeout: the whole
 		// file is sent in this one request, and requests were seen to be cancelled on reaching the
 		// timeout while the transfer was still making progress (opencloud-eu/ios#18).
-		NSTimeInterval uploadTimeout = fileSize.doubleValue / OCConnectionDirectUploadMinimumBytesPerSecond;
+		NSTimeInterval uploadTimeout = MIN(fileSize.doubleValue / OCConnectionDirectUploadMinimumBytesPerSecond, OCConnectionDirectUploadMaximumTimeout);
 
 		if (uploadTimeout > OCConnectionDirectUploadMinimumTimeout)
 		{
