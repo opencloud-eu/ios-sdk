@@ -54,7 +54,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Autoaccepterades."
+            "value" : "Accepterades automatiskt."
           }
         },
         "zh" : {
@@ -67,6 +67,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Auto-accepted."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accepteret automatisk."
           }
         }
       }
@@ -112,7 +118,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Certificate Details"
+            "value" : "Certifikatoplysninger"
           }
         },
         "de" : {
@@ -460,6 +466,12 @@
             "state" : "translated",
             "value" : "Certificate chain"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certifikatkæde"
+          }
         }
       }
     },
@@ -535,6 +547,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Certificate has issues."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der er problemer med certifikatet."
           }
         }
       }
@@ -666,6 +684,12 @@
             "state" : "translated",
             "value" : "Extensions"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udvidelser"
+          }
         }
       }
     },
@@ -741,6 +765,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fingerprints"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fingeraftryk"
           }
         }
       }
@@ -818,6 +848,12 @@
             "state" : "translated",
             "value" : "Hide ±"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skjul ±"
+          }
         }
       }
     },
@@ -894,6 +930,12 @@
             "state" : "translated",
             "value" : "Hostname"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Værtsnavn"
+          }
         }
       }
     },
@@ -963,6 +1005,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Intermediate Certificate"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mellemcertifikat"
           }
         }
       }
@@ -1034,6 +1082,12 @@
             "state" : "translated",
             "value" : "Issuer"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udsteder"
+          }
         }
       }
     },
@@ -1103,6 +1157,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No issues found."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingen problemer fundet."
           }
         }
       }
@@ -1180,6 +1240,12 @@
             "state" : "translated",
             "value" : "Public Key"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offentlig nøgle"
+          }
         }
       }
     },
@@ -1255,6 +1321,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reason"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Årsag"
           }
         }
       }
@@ -1332,6 +1404,12 @@
             "state" : "translated",
             "value" : "Root Certificate"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rodcertifikat"
+          }
         }
       }
     },
@@ -1408,6 +1486,12 @@
             "state" : "translated",
             "value" : "Show ±"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vis ±"
+          }
         }
       }
     },
@@ -1428,7 +1512,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Titel"
+            "value" : "Certifikatindehaver"
           }
         },
         "de" : {
@@ -1596,6 +1680,12 @@
             "state" : "translated",
             "value" : "User-accepted."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accepteret af brugeren."
+          }
         }
       }
     },
@@ -1665,6 +1755,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "User-rejected."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afvist af brugeren."
           }
         }
       }
@@ -1742,6 +1838,12 @@
             "state" : "translated",
             "value" : "Validating…"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Validerer…"
+          }
         }
       }
     },
@@ -1786,7 +1888,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Validation Error"
+            "value" : "Valideringsfejl"
           }
         },
         "de" : {
@@ -2133,6 +2235,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Validation Status"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Valideringsstatus"
           }
         }
       }

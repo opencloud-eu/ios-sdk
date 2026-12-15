@@ -56,6 +56,12 @@
             "state" : "translated",
             "value" : "\"%@\" has been modified locally"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "»%@« er ændret lokalt"
+          }
         }
       }
     },
@@ -107,6 +113,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "\"%1$@\" metadata for %2$@ couldn't be updated"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metadatafeltet »%1$@« for %2$@ kunne ikke opdateres"
           }
         }
       }
@@ -165,6 +177,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "\"%@\" was modified locally before the download completed."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "»%@« blev ændret lokalt, før filen var downloadet."
           }
         }
       }
@@ -248,6 +266,12 @@
             "state" : "translated",
             "value" : "%@ already exists"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ findes allerede"
+          }
         }
       }
     },
@@ -305,6 +329,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ can't be copied to %2$@."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ kan ikke kopieres til %2$@."
           }
         }
       }
@@ -364,6 +394,12 @@
             "state" : "translated",
             "value" : "%1$@ can't be moved to %2$@."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ kan ikke flyttes til %2$@."
+          }
         }
       }
     },
@@ -422,6 +458,12 @@
             "state" : "translated",
             "value" : "%1$@ can't be renamed to %2$@."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ kan ikke omdøbes til %2$@."
+          }
         }
       }
     },
@@ -473,6 +515,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ changed on the server. Really delete it?"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ er ændret på serveren. Vil du stadig slette elementet?"
           }
         }
       }
@@ -532,6 +580,12 @@
             "state" : "translated",
             "value" : "%@ couldn't be deleted"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kunne ikke slettes"
+          }
         }
       }
     },
@@ -590,6 +644,12 @@
             "state" : "translated",
             "value" : "%1$@ couldn't be renamed to %2$@."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ kunne ikke omdøbes til %2$@."
+          }
         }
       }
     },
@@ -641,6 +701,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ has changed on the server since you requested its deletion."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ er ændret på serveren, siden du bad om at slette elementet."
           }
         }
       }
@@ -700,6 +766,12 @@
             "state" : "translated",
             "value" : "%@ not found"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ blev ikke fundet"
+          }
         }
       }
     },
@@ -751,6 +823,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ wasn't found at %2$@."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ blev ikke fundet på %2$@."
           }
         }
       }
@@ -810,6 +888,18 @@
             "state" : "translated",
             "value" : "%1$lu files in %2$lu folders"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lu filer i %2$lu mapper"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lu fichiers dans %2$lu dossiers"
+          }
         }
       }
     },
@@ -861,6 +951,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A modified, unsynchronized version of \"%@\" is present on your device. Downloading the file from the server will overwrite it and modifications be lost."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der er en ændret version af »%@« på din enhed, som endnu ikke er synkroniseret. Hvis du downloader filen fra serveren, overskrives den lokale version, og dine ændringer går tabt."
           }
         }
       }
@@ -920,6 +1016,12 @@
             "state" : "translated",
             "value" : "Accepting share…"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accepterer deling…"
+          }
         }
       }
     },
@@ -964,7 +1066,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Action"
+            "value" : "Handling"
           }
         },
         "de" : {
@@ -1288,6 +1390,12 @@
             "state" : "translated",
             "value" : "Action ID"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Handlings-id"
+          }
         }
       }
     },
@@ -1345,6 +1453,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Allow cellular access"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tillad brug af mobildata"
           }
         }
       }
@@ -1404,6 +1518,12 @@
             "state" : "translated",
             "value" : "An error occured trying to validate the certificate for %@."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der opstod en fejl ved validering af certifikatet for %@."
+          }
         }
       }
     },
@@ -1462,6 +1582,12 @@
             "state" : "translated",
             "value" : "An exception occured attempting to perform an action (\"%@\"). The action has been removed from the sync queue and may not have completed. If logging is enabled, the exception has been logged."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der opstod en undtagelse under handlingen »%@«. Handlingen er fjernet fra synkroniseringskøen og er muligvis ikke fuldført. Hvis logføring er slået til, er undtagelsen registreret i loggen."
+          }
         }
       }
     },
@@ -1513,6 +1639,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Another item named %1$@ already exists in %2$@."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der findes allerede et andet element med navnet %1$@ i %2$@."
           }
         }
       }
@@ -1566,6 +1698,12 @@
             "state" : "translated",
             "value" : "Another version of %1$@ already exists in %2$@."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der findes allerede en anden version af %1$@ i %2$@."
+          }
         }
       }
     },
@@ -1617,6 +1755,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "At least {{min}} special characters: {{specialCharacters}}"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mindst {{min}} specialtegn blandt følgende: {{specialCharacters}}"
           }
         }
       }
@@ -1670,6 +1814,12 @@
             "state" : "translated",
             "value" : "At least {{min}} {{characterType}}"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mindst {{min}} {{characterType}}"
+          }
         }
       }
     },
@@ -1721,6 +1871,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "At most {{byteLength}} bytes."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Højst {{byteLength}} byte."
           }
         }
       }
@@ -1774,6 +1930,12 @@
             "state" : "translated",
             "value" : "At most {{max}} {{characterType}}"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Højst {{max}} {{characterType}}"
+          }
         }
       }
     },
@@ -1825,6 +1987,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Auth Data"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Godkendelsesdata"
           }
         }
       }
@@ -1878,6 +2046,12 @@
             "state" : "translated",
             "value" : "Auth Method"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Godkendelsesmetode"
+          }
         }
       }
     },
@@ -1930,6 +2104,12 @@
             "state" : "translated",
             "value" : "Auth Validation Date"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dato for validering af godkendelse"
+          }
         }
       }
     },
@@ -1974,7 +2154,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Authenticating…"
+            "value" : "Godkender…"
           }
         },
         "de" : {
@@ -2290,7 +2470,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Available Offline"
+            "value" : "Tilgængelig offline"
           }
         },
         "de" : {
@@ -2614,6 +2794,12 @@
             "state" : "translated",
             "value" : "Between {{min}} and {{max}} {{characterType}}"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mellem {{min}} og {{max}} {{characterType}}"
+          }
         }
       }
     },
@@ -2628,7 +2814,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kan Redigere"
+            "value" : "Kan redigere"
           }
         },
         "de" : {
@@ -2916,6 +3102,12 @@
             "state" : "translated",
             "value" : "Can manage"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan administrere"
+          }
         }
       }
     },
@@ -3063,6 +3255,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Can upload"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan uploade"
           }
         }
       }
@@ -3212,6 +3410,12 @@
             "state" : "translated",
             "value" : "Can view"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan se"
+          }
         }
       }
     },
@@ -3264,6 +3468,12 @@
             "state" : "translated",
             "value" : "Can't build custom scheme URL from %@."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan ikke danne en URL med et brugerdefineret skema ud fra %@."
+          }
         }
       }
     },
@@ -3315,6 +3525,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Can't open custom scheme URL %@."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kan ikke åbne adressen %@ med det brugerdefinerede skema."
           }
         }
       }
@@ -3696,6 +3912,12 @@
             "state" : "translated",
             "value" : "Certificate"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certifikat"
+          }
         }
       }
     },
@@ -3759,6 +3981,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Certificate Date"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certifikatdato"
           }
         }
       }
@@ -3824,6 +4052,12 @@
             "state" : "translated",
             "value" : "Certificate changed"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certifikatet er ændret"
+          }
         }
       }
     },
@@ -3882,6 +4116,12 @@
             "state" : "translated",
             "value" : "Certificate for %@ passed validation."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certifikatet for %@ er valideret."
+          }
         }
       }
     },
@@ -3926,7 +4166,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Certificates"
+            "value" : "Certifikater"
           }
         },
         "de" : {
@@ -4250,6 +4490,12 @@
             "state" : "translated",
             "value" : "Class"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klasse"
+          }
         }
       }
     },
@@ -4301,6 +4547,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Closing vault…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lukker boks…"
           }
         }
       }
@@ -4360,6 +4612,12 @@
             "state" : "translated",
             "value" : "Connected"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forbundet"
+          }
         }
       }
     },
@@ -4404,7 +4662,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Connecting"
+            "value" : "Opretter forbindelse"
           }
         },
         "de" : {
@@ -4720,7 +4978,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Connecting…"
+            "value" : "Opretter forbindelse…"
           }
         },
         "de" : {
@@ -5050,6 +5308,12 @@
             "state" : "translated",
             "value" : "Connection refused"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forbindelsen blev afvist"
+          }
         }
       }
     },
@@ -5103,6 +5367,12 @@
             "state" : "translated",
             "value" : "Contributor"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bidragyder"
+          }
         }
       }
     },
@@ -5155,6 +5425,12 @@
             "state" : "translated",
             "value" : "Copying %1$@ to %2$@…"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kopierer %1$@ til %2$@…"
+          }
         }
       }
     },
@@ -5206,6 +5482,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couldn't copy %1$@ to %2$@, because an item called %3$@ already exists there."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ kunne ikke kopieres til %2$@, da der allerede findes et element med navnet %3$@."
           }
         }
       }
@@ -5271,6 +5553,12 @@
             "state" : "translated",
             "value" : "Couldn't create %@"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kunne ikke oprettes"
+          }
         }
       }
     },
@@ -5334,6 +5622,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couldn't delete %@"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kunne ikke slettes"
           }
         }
       }
@@ -5399,6 +5693,12 @@
             "state" : "translated",
             "value" : "Couldn't download %@"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kunne ikke downloades"
+          }
         }
       }
     },
@@ -5451,6 +5751,12 @@
             "state" : "translated",
             "value" : "Couldn't move %1$@ to %2$@, because an item called %3$@ already exists there."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ kunne ikke flyttes til %2$@, da der allerede findes et element med navnet %3$@."
+          }
         }
       }
     },
@@ -5502,6 +5808,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couldn't rename %1$@ to %2$@, because another item with that name already exists."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ kunne ikke omdøbes til %2$@, da et andet element allerede har det navn."
           }
         }
       }
@@ -5560,6 +5872,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couldn't upload %@"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kunne ikke uploades"
           }
         }
       }
@@ -5625,6 +5943,12 @@
             "state" : "translated",
             "value" : "Creating folder %@…"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opretter mappen %@…"
+          }
         }
       }
     },
@@ -5676,6 +6000,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Creating share for %@…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opretter deling af %@…"
           }
         }
       }
@@ -5801,6 +6131,12 @@
             "state" : "translated",
             "value" : "Custom"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brugerdefineret"
+          }
         }
       }
     },
@@ -5865,6 +6201,12 @@
             "state" : "translated",
             "value" : "Database Version"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Databaseversion"
+          }
         }
       }
     },
@@ -5928,6 +6270,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Database size"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Databasestørrelse"
           }
         }
       }
@@ -6289,7 +6637,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete Authentication Data"
+            "value" : "Slet godkendelsesdata"
           }
         },
         "de" : {
@@ -6625,6 +6973,12 @@
             "state" : "translated",
             "value" : "Delete Database"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slet database"
+          }
         }
       }
     },
@@ -6689,6 +7043,12 @@
             "state" : "translated",
             "value" : "Deleting %@…"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sletter %@…"
+          }
         }
       }
     },
@@ -6741,6 +7101,12 @@
             "state" : "translated",
             "value" : "Deleting share for %@…"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fjerner deling af %@…"
+          }
         }
       }
     },
@@ -6792,6 +7158,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deschedule (remove)"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fjern fra køen"
           }
         }
       }
@@ -6858,6 +7230,12 @@
             "state" : "translated",
             "value" : "Download and preview"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download og forhåndsvisning"
+          }
         }
       }
     },
@@ -6922,6 +7300,12 @@
             "state" : "translated",
             "value" : "Downloading %@…"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloader %@…"
+          }
         }
       }
     },
@@ -6980,6 +7364,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Editor"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redaktør"
           }
         }
       }
@@ -7349,6 +7739,12 @@
             "state" : "translated",
             "value" : "Error copying %@"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fejl ved kopiering af %@"
+          }
         }
       }
     },
@@ -7400,6 +7796,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Error deleting %@"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fejl ved sletning af %@"
           }
         }
       }
@@ -7453,6 +7855,12 @@
             "state" : "translated",
             "value" : "Error moving %@"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fejl ved flytning af %@"
+          }
         }
       }
     },
@@ -7504,6 +7912,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Error renaming %@"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fejl ved omdøbning af %@"
           }
         }
       }
@@ -7557,6 +7971,12 @@
             "state" : "translated",
             "value" : "Error updating %@ metadata"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fejl ved opdatering af metadata for %@"
+          }
         }
       }
     },
@@ -7608,6 +8028,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Error uploading %@"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fejl ved upload af %@"
           }
         }
       }
@@ -7661,6 +8087,12 @@
             "state" : "translated",
             "value" : "Events"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hændelser"
+          }
         }
       }
     },
@@ -7712,6 +8144,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Exception occured performing action"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der opstod en undtagelse under handlingen"
           }
         }
       }
@@ -7795,6 +8233,18 @@
             "state" : "translated",
             "value" : "Failed"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mislykkedes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non riuscito"
+          }
         }
       }
     },
@@ -7847,6 +8297,12 @@
             "state" : "translated",
             "value" : "Fetching updates…"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Henter opdateringer…"
+          }
         }
       }
     },
@@ -7891,7 +8347,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fetching user information…"
+            "value" : "Henter brugeroplysninger…"
           }
         },
         "de" : {
@@ -8531,6 +8987,12 @@
             "state" : "translated",
             "value" : "File modified locally"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filen er ændret lokalt"
+          }
         }
       }
     },
@@ -9047,6 +9509,12 @@
             "state" : "translated",
             "value" : "Identifier"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Identifikator"
+          }
         }
       }
     },
@@ -9098,6 +9566,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In progress since"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I gang siden"
           }
         }
       }
@@ -9169,6 +9643,12 @@
             "state" : "translated",
             "value" : "Insecure HTTP URL"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usikker HTTP-adresse"
+          }
         }
       }
     },
@@ -9221,6 +9701,12 @@
             "state" : "translated",
             "value" : "Insecure HTTP URL forbidden"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usikker HTTP-adresse er ikke tilladt"
+          }
         }
       }
     },
@@ -9272,6 +9758,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Insufficient permissions"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilstrækkelige tilladelser"
           }
         }
       }
@@ -9331,6 +9823,12 @@
             "state" : "translated",
             "value" : "Invalid checksum"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ugyldig kontrolsum"
+          }
         }
       }
     },
@@ -9382,6 +9880,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Invalid rule without minimum and maximum count"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ugyldig regel uden minimums- eller maksimumsantal"
           }
         }
       }
@@ -9435,6 +9939,12 @@
             "state" : "translated",
             "value" : "Invalidate"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gør ugyldig"
+          }
         }
       }
     },
@@ -9487,6 +9997,12 @@
             "state" : "translated",
             "value" : "Invalidate Login Data"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gør loginoplysninger ugyldige"
+          }
         }
       }
     },
@@ -9538,6 +10054,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Invited persons"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inviterede personer"
           }
         }
       }
@@ -9597,6 +10119,12 @@
             "state" : "translated",
             "value" : "Issues were found while validating the certificate for %@."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der blev fundet problemer ved validering af certifikatet for %@."
+          }
         }
       }
     },
@@ -9648,6 +10176,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Item"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Element"
           }
         }
       }
@@ -9785,6 +10319,12 @@
             "state" : "translated",
             "value" : "Keep both"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behold begge"
+          }
         }
       }
     },
@@ -9836,6 +10376,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lane ID"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Køspor-id"
           }
         }
       }
@@ -9889,6 +10435,12 @@
             "state" : "translated",
             "value" : "Local ID"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokalt id"
+          }
         }
       }
     },
@@ -9940,6 +10492,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Localized Description"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oversat beskrivelse"
           }
         }
       }
@@ -10017,6 +10575,12 @@
             "state" : "translated",
             "value" : "Log HTTP requests and responses"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log HTTP-anmodninger og -svar"
+          }
         }
       }
     },
@@ -10037,7 +10601,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Log fil"
+            "value" : "Logfil"
           }
         },
         "de" : {
@@ -10223,6 +10787,12 @@
             "state" : "translated",
             "value" : "Log internal file operations"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log interne filhandlinger"
+          }
         }
       }
     },
@@ -10274,6 +10844,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Login as user %@ required. Please retry."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du skal logge ind som %@. Prøv igen."
           }
         }
       }
@@ -10327,6 +10903,12 @@
             "state" : "translated",
             "value" : "Longer than {{byteLength}} bytes in {{encoding}} encoding."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Over {{byteLength}} byte med tegnkodningen {{encoding}}."
+          }
         }
       }
     },
@@ -10379,6 +10961,12 @@
             "state" : "translated",
             "value" : "Making %1$@ available offline also covers %2$@, which was previously requested as being available offline."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Når du gør %1$@ tilgængelig offline, omfatter det også %2$@, som du tidligere har valgt at gøre tilgængelig offline."
+          }
         }
       }
     },
@@ -10430,6 +11018,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Making %1$@ available offline also covers %2$@, whose offline availability has previously been requested."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Når du gør %1$@ tilgængelig offline, omfatter det også %2$@, som du tidligere har valgt at gøre tilgængelig offline."
           }
         }
       }
@@ -10548,7 +11142,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Líder"
+            "value" : "Ansvarig"
           }
         },
         "vi" : {
@@ -10567,6 +11161,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Manager"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Områdeansvarlig"
           }
         }
       }
@@ -10619,6 +11219,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Moving %1$@ to %2$@…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flytter %1$@ til %2$@…"
           }
         }
       }
@@ -10965,6 +11571,18 @@
             "state" : "translated",
             "value" : "Nameless item in WebDAV response rejected."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Et element uden navn i WebDAV-svaret blev afvist."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namnlöst objekt i WebDAV-svaret avvisades."
+          }
         }
       }
     },
@@ -11009,7 +11627,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Network unavailable"
+            "value" : "Netværket er ikke tilgængeligt"
           }
         },
         "de" : {
@@ -11332,6 +11950,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Not enough space left on the server to upload %@."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der er ikke nok plads på serveren til at uploade %@."
           }
         }
       }
@@ -12017,6 +12641,12 @@
             "state" : "translated",
             "value" : "Offline (no WiFi connection)"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline (ingen wi-fi-forbindelse)"
+          }
         }
       }
     },
@@ -12068,6 +12698,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Offline availability of %1$@ is already ensured by having made %2$@ available offline."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ er allerede tilgængelig offline, fordi du har gjort %2$@ tilgængelig offline."
           }
         }
       }
@@ -12437,6 +13073,12 @@
             "state" : "translated",
             "value" : "Only invited persons have access. Login required."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun inviterede personer har adgang. Login er påkrævet."
+          }
         }
       }
     },
@@ -12488,6 +13130,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Opening vault…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Åbner boks…"
           }
         }
       }
@@ -12541,6 +13189,12 @@
             "state" : "translated",
             "value" : "Operation forbidden"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Handlingen er ikke tilladt"
+          }
         }
       }
     },
@@ -12592,6 +13246,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Origin Process"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oprindelig proces"
           }
         }
       }
@@ -12645,6 +13305,12 @@
             "state" : "translated",
             "value" : "Origin Process Valid"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oprindelig proces er gyldig"
+          }
         }
       }
     },
@@ -12696,6 +13362,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Origin URL"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oprindelig URL"
           }
         }
       }
@@ -12749,6 +13421,12 @@
             "state" : "translated",
             "value" : "Overwrite modified file"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overskriv ændret fil"
+          }
         }
       }
     },
@@ -12801,6 +13479,12 @@
             "state" : "translated",
             "value" : "Password can't be converted to {{encoding}}."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adgangskoden kan ikke konverteres til {{encoding}}."
+          }
         }
       }
     },
@@ -12845,7 +13529,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pending"
+            "value" : "Afventer"
           }
         },
         "de" : {
@@ -13143,7 +13827,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Personlig"
+            "value" : "Personligt"
           }
         },
         "de" : {
@@ -13329,6 +14013,12 @@
             "state" : "translated",
             "value" : "Please check if you have sufficient permissions to delete %@."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kontrollér, om du har tilladelse til at slette %@."
+          }
         }
       }
     },
@@ -13380,6 +14070,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Populating database…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Udfylder database…"
           }
         }
       }
@@ -13433,6 +14129,12 @@
             "state" : "translated",
             "value" : "Previous token refresh attempts indicated an invalid refresh token."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidligere forsøg på at forny tokenet viste, at opdateringstokenet var ugyldigt."
+          }
         }
       }
     },
@@ -13477,7 +14179,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Proceed"
+            "value" : "Fortsæt"
           }
         },
         "de" : {
@@ -13801,6 +14503,12 @@
             "state" : "translated",
             "value" : "Process Sync Records"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behandl synkroniseringsposter"
+          }
         }
       }
     },
@@ -13853,6 +14561,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recipients can upload but existing contents are not revealed."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modtagerne kan uploade filer. Eksisterende indhold er skjult."
           }
         }
       }
@@ -13907,6 +14621,12 @@
             "state" : "translated",
             "value" : "Recipients can view and download contents."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modtagerne kan se og downloade indhold."
+          }
         }
       }
     },
@@ -13959,6 +14679,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recipients can view, download and edit contents."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modtagerne kan se, downloade og redigere indhold."
           }
         }
       }
@@ -14013,6 +14739,12 @@
             "state" : "translated",
             "value" : "Recipients can view, download and upload contents."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modtagerne kan se, downloade og uploade indhold."
+          }
         }
       }
     },
@@ -14065,6 +14797,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Recipients can view, download, edit, delete and upload contents."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modtagerne kan se, downloade, redigere, slette og uploade indhold."
           }
         }
       }
@@ -14124,6 +14862,12 @@
             "state" : "translated",
             "value" : "Redirection"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omdirigering"
+          }
         }
       }
     },
@@ -14182,6 +14926,12 @@
             "state" : "translated",
             "value" : "Rejecting share…"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afviser deling…"
+          }
         }
       }
     },
@@ -14234,6 +14984,12 @@
             "state" : "translated",
             "value" : "Remove Database Version"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fjern databaseversion"
+          }
         }
       }
     },
@@ -14285,6 +15041,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Removed Items"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fjernede elementer"
           }
         }
       }
@@ -14344,6 +15106,12 @@
             "state" : "translated",
             "value" : "Removing local copy of %@…"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fjerner lokal kopi af %@…"
+          }
         }
       }
     },
@@ -14395,6 +15163,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Renaming %1$@ to %2$@…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Omdøber %1$@ til %2$@…"
           }
         }
       }
@@ -14608,6 +15382,12 @@
             "state" : "translated",
             "value" : "Reschedule"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sæt i kø igen"
+          }
         }
       }
     },
@@ -14659,6 +15439,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retrieving capabilities…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Henter understøttede funktioner…"
           }
         }
       }
@@ -14712,6 +15498,12 @@
             "state" : "translated",
             "value" : "Retrieving file list for %@…"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Henter filliste for %@…"
+          }
         }
       }
     },
@@ -14764,6 +15556,12 @@
             "state" : "translated",
             "value" : "Retrieving items for %@"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Henter elementer for %@"
+          }
         }
       }
     },
@@ -14815,6 +15613,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retrieving metadata…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Henter metadata…"
           }
         }
       }
@@ -14922,6 +15726,12 @@
             "state" : "translated",
             "value" : "Retry"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prøv igen"
+          }
         }
       }
     },
@@ -14974,6 +15784,12 @@
             "state" : "translated",
             "value" : "Running"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kører"
+          }
         }
       }
     },
@@ -15025,6 +15841,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scheduled folder scans"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Planlagte mappescanninger"
           }
         }
       }
@@ -15138,6 +15960,12 @@
             "state" : "translated",
             "value" : "Secret File Drop"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortrolig filaflevering"
+          }
         }
       }
     },
@@ -15189,6 +16017,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Server doesn't seem to support any authentication method supported by this app."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serveren ser ikke ud til at understøtte nogen af appens godkendelsesmetoder."
           }
         }
       }
@@ -15242,6 +16076,12 @@
             "state" : "translated",
             "value" : "Server down for maintenance"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serveren er lukket for vedligeholdelse"
+          }
         }
       }
     },
@@ -15294,6 +16134,12 @@
             "state" : "translated",
             "value" : "Server returns status %ld"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serveren returnerer status %ld"
+          }
         }
       }
     },
@@ -15345,6 +16191,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Server software %@ not supported."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serversoftwaren %@ understøttes ikke."
           }
         }
       }
@@ -15399,6 +16251,12 @@
             "state" : "translated",
             "value" : "Set detailed permissions"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angiv detaljerede tilladelser"
+          }
         }
       }
     },
@@ -15450,6 +16308,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Set detailed permissions."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angiv detaljerede tilladelser."
           }
         }
       }
@@ -15811,7 +16675,7 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sharing requires an active connection."
+            "value" : "Deling kræver en aktiv forbindelse."
           }
         },
         "de" : {
@@ -16141,6 +17005,12 @@
             "state" : "translated",
             "value" : "Standard error output"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standardfejloutput"
+          }
         }
       }
     },
@@ -16199,6 +17069,12 @@
             "state" : "translated",
             "value" : "State"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tilstand"
+          }
         }
       }
     },
@@ -16250,6 +17126,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sync Record ID"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Synkroniseringspostens id"
           }
         }
       }
@@ -16303,6 +17185,12 @@
             "state" : "translated",
             "value" : "The URL you provided uses the HTTP rather than the HTTPS scheme, so your communication would not be encrypted."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adressen bruger HTTP i stedet for HTTPS. Forbindelsen ville derfor være ukrypteret."
+          }
         }
       }
     },
@@ -16354,6 +17242,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The URL you provided uses the HTTP rather than the HTTPS scheme. If you continue, your communication will not be encrypted."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adressen bruger HTTP i stedet for HTTPS. Hvis du fortsætter, bliver forbindelsen ikke krypteret."
           }
         }
       }
@@ -16413,6 +17307,12 @@
             "state" : "translated",
             "value" : "The certificate for %@ has previously been rejected by the user."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brugeren har tidligere afvist certifikatet for %@."
+          }
         }
       }
     },
@@ -16471,6 +17371,12 @@
             "state" : "translated",
             "value" : "The certificate for %1$@ passes TLS validation but doesn't pass the acceptance rule to replace the certificate for %2$@."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Certifikatet for %1$@ består TLS-valideringen, men opfylder ikke betingelserne for at erstatte certifikatet for %2$@."
+          }
         }
       }
     },
@@ -16522,6 +17428,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The connection is redirected from %1$@ to %2$@."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forbindelsen omdirigeres fra %1$@ til %2$@."
           }
         }
       }
@@ -16575,6 +17487,12 @@
             "state" : "translated",
             "value" : "The contents of the file on the server has changed since initiating download - or the file is no longer available on the server."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filens indhold er ændret på serveren, siden overførslen begyndte, eller filen er ikke længere tilgængelig på serveren."
+          }
         }
       }
     },
@@ -16626,6 +17544,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The downloaded file's checksum does not match the checksum provided by the server."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Den downloadede fils kontrolsum svarer ikke til serverens."
           }
         }
       }
@@ -16679,21 +17603,51 @@
             "state" : "translated",
             "value" : "The file no longer exists on the server in this location."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filen findes ikke længere på denne placering på serveren."
+          }
         }
       }
     },
     "The server did not provide a refresh token, which this app requires to stay signed in" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server hat kein Refresh-Token geliefert, das diese App benötigt, um angemeldet zu bleiben"
+          }
+        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "The server did not provide a refresh token, which this app requires to stay signed in"
           }
         },
-        "de" : {
+        "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Server hat kein Refresh-Token geliefert, das diese App benötigt, um angemeldet zu bleiben"
+            "value" : "Serveren sendte ikke det opdateringstoken, som appen kræver for at holde dig logget ind"
+          }
+        },
+        "nn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tenaren leverte ikkje ein oppfriskningstoken som denne appen treng for å vere fortsatt logga inn"
+          }
+        },
+        "no" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tjeneren leverte ikke en oppfriskningstoken som denne appen trenger for å vere fortsatt logget inn."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servern skickade ingen uppdateringstoken, vilket appen behöver för att hålla dig inloggad"
           }
         }
       }
@@ -16746,6 +17700,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The target directory %@ doesn't seem to exist."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destinationsmappen %@ ser ikke ud til at findes."
           }
         }
       }
@@ -16851,7 +17811,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Denna fil bearbetas för närvarande och är ännu inte tillgänglig för användning. Försök igen om en stund."
+            "value" : "Filen bearbetas fortfarande och kan ännu inte användas. Försök igen om en liten stund."
           }
         },
         "zh" : {
@@ -16864,6 +17824,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "This file is currently being processed and is not yet available for use. Please try again shortly."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filen behandles og kan endnu ikke bruges. Prøv igen om lidt."
           }
         }
       }
@@ -16917,6 +17883,12 @@
             "state" : "translated",
             "value" : "This server runs an unsupported version (%1$@). Version %2$@ or later is required by this app."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Serverversionen (%1$@) understøttes ikke. Appen kræver version %2$@ eller nyere."
+          }
         }
       }
     },
@@ -16968,6 +17940,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Thumbnail database size"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miniaturedatabasens størrelse"
           }
         }
       }
@@ -17033,6 +18011,12 @@
             "state" : "translated",
             "value" : "Timestamp"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tidsstempel"
+          }
         }
       }
     },
@@ -17084,6 +18068,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Too few {{localizedName}}"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For få {{localizedName}}"
           }
         }
       }
@@ -17137,6 +18127,12 @@
             "state" : "translated",
             "value" : "Too many {{localizedName}}"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For mange {{localizedName}}"
+          }
         }
       }
     },
@@ -17188,6 +18184,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Total Items"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elementer i alt"
           }
         }
       }
@@ -17563,6 +18565,12 @@
             "state" : "translated",
             "value" : "UUID"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UUID"
+          }
         }
       }
     },
@@ -17614,6 +18622,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Update failed with status code %lu"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opdateringen mislykkedes med statuskode %lu"
           }
         }
       }
@@ -17667,6 +18681,12 @@
             "state" : "translated",
             "value" : "Updating metadata for '%@'…"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opdaterer metadata for »%@«…"
+          }
         }
       }
     },
@@ -17718,6 +18738,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Updating share…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opdaterer deling…"
           }
         }
       }
@@ -17771,6 +18797,12 @@
             "state" : "translated",
             "value" : "Upgrading database…"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opgraderer database…"
+          }
         }
       }
     },
@@ -17822,6 +18854,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Upload only, existing content is not revealed."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun upload. Eksisterende indhold er skjult."
           }
         }
       }
@@ -17876,6 +18914,12 @@
             "state" : "translated",
             "value" : "Upload, edit, delete, download and preview"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upload, redigering, sletning, download og forhåndsvisning"
+          }
         }
       }
     },
@@ -17929,6 +18973,12 @@
             "state" : "translated",
             "value" : "Uploader"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bruger med uploadadgang"
+          }
         }
       }
     },
@@ -17980,6 +19030,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uploading %@…"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uploader %@…"
           }
         }
       }
@@ -18033,6 +19089,12 @@
             "state" : "translated",
             "value" : "Uploads to this folder are not allowed."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upload til denne mappe er ikke tilladt."
+          }
         }
       }
     },
@@ -18084,6 +19146,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Use Origin URL as URL"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brug den oprindelige URL"
           }
         }
       }
@@ -18143,6 +19211,12 @@
             "state" : "translated",
             "value" : "User Name"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brugernavn"
+          }
         }
       }
     },
@@ -18201,6 +19275,12 @@
             "state" : "translated",
             "value" : "UserInfo"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brugeroplysninger"
+          }
         }
       }
     },
@@ -18258,6 +19338,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vacuum"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kompakter database"
           }
         }
       }
@@ -18407,6 +19493,12 @@
             "state" : "translated",
             "value" : "View and download."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se og download."
+          }
         }
       }
     },
@@ -18554,6 +19646,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "View, download and upload."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se, download og upload."
           }
         }
       }
@@ -18703,6 +19801,12 @@
             "state" : "translated",
             "value" : "View, download, upload, edit, add and delete."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se, download, upload, rediger, tilføj og slet."
+          }
         }
       }
     },
@@ -18754,6 +19858,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "View, download, upload, edit, add and delete.."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se, download, upload, rediger, tilføj og slet."
           }
         }
       }
@@ -18814,6 +19924,12 @@
             "state" : "translated",
             "value" : "Viewer"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Læser"
+          }
         }
       }
     },
@@ -18871,6 +19987,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wait Conditions"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ventebetingelser"
           }
         }
       }
@@ -18930,6 +20052,12 @@
             "state" : "translated",
             "value" : "Waiting for metadata refresh"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Venter på opdatering af metadata"
+          }
         }
       }
     },
@@ -18987,6 +20115,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Waiting for user"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Venter på brugeren"
           }
         }
       }
@@ -19046,6 +20180,12 @@
             "state" : "translated",
             "value" : "Waiting to retry (%1$ld of %2$ld)"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Venter på nyt forsøg (%1$ld af %2$ld)"
+          }
         }
       }
     },
@@ -19104,6 +20244,12 @@
             "state" : "translated",
             "value" : "You logged in as user %1$@, but must log in as user %2$@. Please retry."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du er logget ind som %1$@, men skal logge ind som %2$@. Prøv igen."
+          }
         }
       }
     },
@@ -19155,6 +20301,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "characters"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tegn"
           }
         }
       }
@@ -19208,6 +20360,12 @@
             "state" : "translated",
             "value" : "copy"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kopi"
+          }
         }
       }
     },
@@ -19259,6 +20417,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "digits"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cifre"
           }
         }
       }
@@ -19312,6 +20476,12 @@
             "state" : "translated",
             "value" : "lower-case characters"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "små bogstaver"
+          }
         }
       }
     },
@@ -19363,6 +20533,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "special characters"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "specialtegn"
           }
         }
       }
@@ -19416,6 +20592,12 @@
             "state" : "translated",
             "value" : "upper-case characters"
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "store bogstaver"
+          }
         }
       }
     },
@@ -19467,6 +20649,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "{{itemName}} can't be copied into itself."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{{itemName}} kan ikke kopieres ind i sig selv."
           }
         }
       }
@@ -19520,6 +20708,12 @@
             "state" : "translated",
             "value" : "{{itemName}} can't be moved into itself."
           }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{{itemName}} kan ikke flyttes ind i sig selv."
+          }
         }
       }
     },
@@ -19571,6 +20765,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "{{itemName}} is currently processed on the server and can't be downloaded until it finishes processing."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{{itemName}} behandles på serveren. Filen kan downloades, når behandlingen er færdig."
           }
         }
       }
