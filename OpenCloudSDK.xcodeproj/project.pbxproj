@@ -385,6 +385,7 @@
 		DC594B1221EF4B2900B882C4 /* OCAsyncSequentialQueue.m in Sources */ = {isa = PBXBuildFile; fileRef = DC594B1021EF4B2900B882C4 /* OCAsyncSequentialQueue.m */; };
 		DC594B1D21EFD25100B882C4 /* CoreManagerTests.m in Sources */ = {isa = PBXBuildFile; fileRef = DC594B1C21EFD25000B882C4 /* CoreManagerTests.m */; };
 		DC594B1F21EFD7F900B882C4 /* BookmarkManagerTests.m in Sources */ = {isa = PBXBuildFile; fileRef = DC594B1E21EFD7F900B882C4 /* BookmarkManagerTests.m */; };
+		CE74F31B897A8993BAE7C319 /* ClientCertificateTests.m in Sources */ = {isa = PBXBuildFile; fileRef = C9CC11F78B193B825BC937A4 /* ClientCertificateTests.m */; };
 		DC5966A22276DB5D004CB28D /* OCSyncLane.h in Headers */ = {isa = PBXBuildFile; fileRef = DC5966A02276DB5D004CB28D /* OCSyncLane.h */; };
 		DC5966A32276DB5D004CB28D /* OCSyncLane.m in Sources */ = {isa = PBXBuildFile; fileRef = DC5966A12276DB5D004CB28D /* OCSyncLane.m */; };
 		DC5A20312074E8890083DB7D /* CoreTests.m in Sources */ = {isa = PBXBuildFile; fileRef = DC5A20302074E8890083DB7D /* CoreTests.m */; };
@@ -503,7 +504,11 @@
 		DC79E1AD205888F800189B9A /* OCCertificateDetailsViewNode.h in Headers */ = {isa = PBXBuildFile; fileRef = DC79E1AB205888F800189B9A /* OCCertificateDetailsViewNode.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		DC79E1AE205888F800189B9A /* OCCertificateDetailsViewNode.m in Sources */ = {isa = PBXBuildFile; fileRef = DC79E1AC205888F800189B9A /* OCCertificateDetailsViewNode.m */; };
 		DC7E0A6F2036F28B006111FA /* OCKeychain.h in Headers */ = {isa = PBXBuildFile; fileRef = DC7E0A6D2036F28B006111FA /* OCKeychain.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		CD536EDF58A6006726A8FF06 /* OCAuthenticationBrowserSessionWebView.h in Headers */ = {isa = PBXBuildFile; fileRef = B2957A4BEA019EE8772EA34A /* OCAuthenticationBrowserSessionWebView.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		AC9467F6544DF67672EB0E8B /* OCClientCertificate.h in Headers */ = {isa = PBXBuildFile; fileRef = 48A045F3CC38124FAC726FF2 /* OCClientCertificate.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		DC7E0A702036F28B006111FA /* OCKeychain.m in Sources */ = {isa = PBXBuildFile; fileRef = DC7E0A6E2036F28B006111FA /* OCKeychain.m */; };
+		B5D66030DD9BECE6D0CFFC12 /* OCAuthenticationBrowserSessionWebView.m in Sources */ = {isa = PBXBuildFile; fileRef = 4B3E3C652BD348D54F794479 /* OCAuthenticationBrowserSessionWebView.m */; };
+		D00C637C522FD08DBF36715D /* OCClientCertificate.m in Sources */ = {isa = PBXBuildFile; fileRef = EC7E44225FB8DD1D35467DF4 /* OCClientCertificate.m */; };
 		DC7E0A7B203732B3006111FA /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = DC7E0A7A203732B3006111FA /* AppDelegate.m */; };
 		DC7E0A7E203732B3006111FA /* ViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = DC7E0A7D203732B3006111FA /* ViewController.m */; };
 		DC7E0A83203732B3006111FA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DC7E0A82203732B3006111FA /* Assets.xcassets */; };
@@ -1458,6 +1463,7 @@
 		DC594B1021EF4B2900B882C4 /* OCAsyncSequentialQueue.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OCAsyncSequentialQueue.m; sourceTree = "<group>"; };
 		DC594B1C21EFD25000B882C4 /* CoreManagerTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CoreManagerTests.m; sourceTree = "<group>"; };
 		DC594B1E21EFD7F900B882C4 /* BookmarkManagerTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BookmarkManagerTests.m; sourceTree = "<group>"; };
+		C9CC11F78B193B825BC937A4 /* ClientCertificateTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ClientCertificateTests.m; sourceTree = "<group>"; };
 		DC5966A02276DB5D004CB28D /* OCSyncLane.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OCSyncLane.h; sourceTree = "<group>"; };
 		DC5966A12276DB5D004CB28D /* OCSyncLane.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OCSyncLane.m; sourceTree = "<group>"; };
 		DC5A20302074E8890083DB7D /* CoreTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = CoreTests.m; sourceTree = "<group>"; };
@@ -1578,7 +1584,11 @@
 		DC79E1AB205888F800189B9A /* OCCertificateDetailsViewNode.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OCCertificateDetailsViewNode.h; sourceTree = "<group>"; };
 		DC79E1AC205888F800189B9A /* OCCertificateDetailsViewNode.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OCCertificateDetailsViewNode.m; sourceTree = "<group>"; };
 		DC7E0A6D2036F28B006111FA /* OCKeychain.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OCKeychain.h; sourceTree = "<group>"; };
+		B2957A4BEA019EE8772EA34A /* OCAuthenticationBrowserSessionWebView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OCAuthenticationBrowserSessionWebView.h; sourceTree = "<group>"; };
+		48A045F3CC38124FAC726FF2 /* OCClientCertificate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OCClientCertificate.h; sourceTree = "<group>"; };
 		DC7E0A6E2036F28B006111FA /* OCKeychain.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OCKeychain.m; sourceTree = "<group>"; };
+		4B3E3C652BD348D54F794479 /* OCAuthenticationBrowserSessionWebView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OCAuthenticationBrowserSessionWebView.m; sourceTree = "<group>"; };
+		EC7E44225FB8DD1D35467DF4 /* OCClientCertificate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OCClientCertificate.m; sourceTree = "<group>"; };
 		DC7E0A712036F60C006111FA /* BookmarkTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BookmarkTests.m; sourceTree = "<group>"; };
 		DC7E0A77203732B3006111FA /* Ocean.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Ocean.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DC7E0A79203732B3006111FA /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
@@ -2589,6 +2599,8 @@
 			children = (
 				DC7E0A6E2036F28B006111FA /* OCKeychain.m */,
 				DC7E0A6D2036F28B006111FA /* OCKeychain.h */,
+				EC7E44225FB8DD1D35467DF4 /* OCClientCertificate.m */,
+				48A045F3CC38124FAC726FF2 /* OCClientCertificate.h */,
 				DCEEB2EC2046E2B900189B9A /* OCCertificate.m */,
 				DCEEB2EB2046E2B900189B9A /* OCCertificate.h */,
 				DC2565F42260C86A00828AA5 /* OCCertificateRuleChecker.m */,
@@ -3766,8 +3778,18 @@
 				DC772E8E26FC908D002C0015 /* AWBrowser */,
 				DC6CC30C2642A0570040ECAC /* MIBrowser */,
 				DC8EB30123952049009148F9 /* UIWebView */,
+				B5E62D06742438A7F9782B9B /* WebView */,
 			);
 			path = "Browser Session";
+			sourceTree = "<group>";
+		};
+		B5E62D06742438A7F9782B9B /* WebView */ = {
+			isa = PBXGroup;
+			children = (
+				4B3E3C652BD348D54F794479 /* OCAuthenticationBrowserSessionWebView.m */,
+				B2957A4BEA019EE8772EA34A /* OCAuthenticationBrowserSessionWebView.h */,
+			);
+			path = WebView;
 			sourceTree = "<group>";
 		};
 		DC8EB30123952049009148F9 /* UIWebView */ = {
@@ -4133,6 +4155,7 @@
 				DC39DC4D2041B53000189B9A /* AuthenticationTests.m */,
 				DC7E0A712036F60C006111FA /* BookmarkTests.m */,
 				DC594B1E21EFD7F900B882C4 /* BookmarkManagerTests.m */,
+				C9CC11F78B193B825BC937A4 /* ClientCertificateTests.m */,
 				DC139CD220DBCDCB0090175A /* ChecksumTests.m */,
 				DC30955C2057CFC000189B9A /* CertificateTests.m */,
 				DCEEB2D42042312500189B9A /* ConnectionTests.m */,
@@ -4782,6 +4805,8 @@
 				DCDCA61C245093E800AFA158 /* NSURL+OCPrivateLink.h in Headers */,
 				DC47E4EA27A5820D0020E8EF /* GADrive.h in Headers */,
 				DC7E0A6F2036F28B006111FA /* OCKeychain.h in Headers */,
+				CD536EDF58A6006726A8FF06 /* OCAuthenticationBrowserSessionWebView.h in Headers */,
+				AC9467F6544DF67672EB0E8B /* OCClientCertificate.h in Headers */,
 				DC0376EA271B1A4900151E8C /* OCLocaleFilter.h in Headers */,
 				DCC8FA122029D5EC00EB6701 /* OCTypes.h in Headers */,
 				DC114A9422A7A87C00CBD597 /* NSData+OCRandom.h in Headers */,
@@ -5603,6 +5628,8 @@
 				DC22669B22817DC600FB29EE /* OCVault+Internal.m in Sources */,
 				DC85571D2050196000189B9A /* OCItem+OCXMLObjectCreation.m in Sources */,
 				DC7E0A702036F28B006111FA /* OCKeychain.m in Sources */,
+				B5D66030DD9BECE6D0CFFC12 /* OCAuthenticationBrowserSessionWebView.m in Sources */,
+				D00C637C522FD08DBF36715D /* OCClientCertificate.m in Sources */,
 				DC826666281AC59D00F91F7D /* OCVFSCore.m in Sources */,
 				DC6D93832CD6BEC900537645 /* OCCore+Search.m in Sources */,
 				DC49B55428339BE200DAF13B /* NSArray+OCMapping.m in Sources */,
@@ -5803,6 +5830,7 @@
 				DCFBACF921BAB5F500943F76 /* OCDetailedPerformanceTestCase.m in Sources */,
 				DC5A20312074E8890083DB7D /* CoreTests.m in Sources */,
 				DC594B1F21EFD7F900B882C4 /* BookmarkManagerTests.m in Sources */,
+				CE74F31B897A8993BAE7C319 /* ClientCertificateTests.m in Sources */,
 				DC4AFAAD206A7FDB00189B9A /* SQLTests.m in Sources */,
 				DC61E931221423D2002889D6 /* HTTPPipelineTests.m in Sources */,
 				DC72E4352063DF5C00189B9A /* SettingsTests.m in Sources */,

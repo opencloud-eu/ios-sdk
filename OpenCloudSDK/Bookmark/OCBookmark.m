@@ -23,6 +23,7 @@
 #import "OCAppIdentity.h"
 #import "OCResourceTextPlaceholder.h"
 #import "NSData+OCHash.h"
+#import "OCMacros.h"
 
 #if TARGET_OS_IOS
 #import <UIKit/UIKit.h>
@@ -217,6 +218,99 @@
 
 		// Read inside the lock: -refreshValuesFrom: replaces _userInfo under the same lock
 		return (_userInfo);
+	}
+}
+
+- (void)_setUserInfoValue:(id<NSObject,NSSecureCoding>)value forKey:(OCBookmarkUserInfoKey)key
+{
+	@synchronized(self)
+	{
+		// Replace instead of modify, as other threads can be reading or archiving the current dictionary
+		NSMutableDictionary<OCBookmarkUserInfoKey, id<NSObject,NSSecureCoding>> *userInfo = [self.userInfo mutableCopy];
+
+		userInfo[key] = value;
+
+		_userInfo = userInfo;
+	}
+}
+
+#pragma mark - Connection settings
+- (OCClientCertificate *)clientCertificate
+{
+	OCClientCertificateID clientCertificateID;
+
+	if ((clientCertificateID = OCTypedCast((id)self.userInfo[OCBookmarkUserInfoKeyClientCertificateID], NSString)) != nil)
+	{
+		return ([OCClientCertificateStore.sharedStore clientCertificateForID:clientCertificateID]);
+	}
+
+	return (nil);
+}
+
+- (void)setClientCertificate:(OCClientCertificate *)clientCertificate
+{
+	if (clientCertificate != nil)
+	{
+		[OCClientCertificateStore.sharedStore addClientCertificate:clientCertificate];
+	}
+
+	[self _setUserInfoValue:clientCertificate.identifier forKey:OCBookmarkUserInfoKeyClientCertificateID];
+}
+
+- (NSArray<NSURL *> *)loginServerURLs
+{
+	NSMutableArray<NSURL *> *urls = [NSMutableArray new];
+
+	for (id urlString in OCTypedCast((id)self.userInfo[OCBookmarkUserInfoKeyLoginServerURLs], NSArray))
+	{
+		NSURL *url;
+
+		if ((OCTypedCast(urlString, NSString) != nil) && ((url = [NSURL URLWithString:urlString]) != nil))
+		{
+			[urls addObject:url];
+		}
+	}
+
+	return ((urls.count > 0) ? urls : nil);
+}
+
+- (void)setLoginServerURLs:(NSArray<NSURL *> *)loginServerURLs
+{
+	NSArray<NSString *> *urlStrings = (loginServerURLs.count > 0) ? [loginServerURLs valueForKey:@"absoluteString"] : nil;
+
+	if (!OCNAIsEqual(self.userInfo[OCBookmarkUserInfoKeyLoginServerURLs], urlStrings))
+	{
+		[self _setUserInfoValue:urlStrings forKey:OCBookmarkUserInfoKeyLoginServerURLs];
+	}
+}
+
+- (NSArray<NSURL *> *)clientCertificateURLs
+{
+	NSMutableArray<NSURL *> *urls = [NSMutableArray new];
+
+	if (self.url != nil)	   { [urls addObject:self.url]; }
+	if (self.originURL != nil) { [urls addObject:self.originURL]; }
+
+	[urls addObjectsFromArray:(self.loginServerURLs ?: @[])];
+
+	return (urls);
+}
+
+- (OCClientCertificate *)clientCertificateForProtectionSpace:(NSURLProtectionSpace *)protectionSpace
+{
+	return ([OCClientCertificate protectionSpace:protectionSpace matchesAnyOfURLs:self.clientCertificateURLs] ? self.clientCertificate : nil);
+}
+
+- (void)adoptConnectionSettingsFrom:(OCBookmark *)sourceBookmark
+{
+	for (OCBookmarkUserInfoKey key in @[
+		OCBookmarkUserInfoKeyClientCertificateID, OCBookmarkUserInfoKeyLoginServerURLs,
+		OCBookmarkUserInfoKeyCustomHTTPHeaderName,  OCBookmarkUserInfoKeyCustomHTTPHeaderValue,
+		OCBookmarkUserInfoKeyCustomHTTPHeaderName2, OCBookmarkUserInfoKeyCustomHTTPHeaderValue2,
+		OCBookmarkUserInfoKeyCustomHTTPHeaderName3, OCBookmarkUserInfoKeyCustomHTTPHeaderValue3
+	])
+	{
+		self.userInfo[key] = sourceBookmark.userInfo[key];
 	}
 }
 
@@ -688,6 +782,8 @@ OCBookmarkUserInfoKey OCBookmarkUserInfoKeyCustomHTTPHeaderName2 = @"custom-http
 OCBookmarkUserInfoKey OCBookmarkUserInfoKeyCustomHTTPHeaderValue2 = @"custom-http-header-value-2";
 OCBookmarkUserInfoKey OCBookmarkUserInfoKeyCustomHTTPHeaderName3 = @"custom-http-header-name-3";
 OCBookmarkUserInfoKey OCBookmarkUserInfoKeyCustomHTTPHeaderValue3 = @"custom-http-header-value-3";
+OCBookmarkUserInfoKey OCBookmarkUserInfoKeyLoginServerURLs = @"login-server-urls";
+OCBookmarkUserInfoKey OCBookmarkUserInfoKeyClientCertificateID = @"client-certificate-id";
 
 OCBookmarkCapability OCBookmarkCapabilityDrives = @"drives";
 OCBookmarkCapability OCBookmarkCapabilityFavorites = @"favorites";

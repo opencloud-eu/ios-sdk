@@ -140,7 +140,12 @@ typedef NS_ENUM(NSUInteger, OCError)
 	OCErrorRequestResponseCorruptedOrDropped, //!< Response to request dropped or corrupted.
 	OCErrorRequestDroppedByOriginalProcessTermination, //!< Request was dropped by the originally responsible process terminating.
 
-	OCErrorResponseWithNamelessItem //!< Nameless item in WebDAV response rejected.
+	OCErrorResponseWithNamelessItem, //!< Nameless item in WebDAV response rejected.
+
+	OCErrorClientCertificateInvalid, //!< The client certificate file can't be read or contains no certificate with private key.
+	OCErrorClientCertificatePassphraseIncorrect, //!< The passphrase for the client certificate file is incorrect.
+	OCErrorClientCertificateRequired, //!< The server requires a client certificate, but none is configured for the account.
+	OCErrorClientCertificateRejected //!< The server didn't accept the account's client certificate.
 };
 
 @class OCIssue;

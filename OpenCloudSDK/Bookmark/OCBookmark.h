@@ -23,6 +23,7 @@
 #import "OCViewProvider.h"
 #import "OCUser.h"
 #import "OCCertificateStore.h"
+#import "OCClientCertificate.h"
 
 typedef NSUUID* OCBookmarkUUID;
 typedef NSString* OCBookmarkUUIDString;
@@ -72,6 +73,15 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(strong,nonatomic) NSMutableDictionary<OCBookmarkUserInfoKey, id<NSObject,NSSecureCoding>> *userInfo; //!< Dictionary for storing app-specific / custom properties alongside the bookmark
 
+#pragma mark - Connection settings
+@property(strong,nullable,nonatomic) OCClientCertificate *clientCertificate; //!< Client certificate to authenticate with to servers requiring mutual TLS. Only its ID is stored in .userInfo. The certificate itself is written to / removed from the keychain by OCBookmarkManager when saving the bookmark.
+
+@property(strong,nullable,nonatomic) NSArray<NSURL *> *loginServerURLs; //!< URLs of the login server used by the account, which can be on a different host than .url. Set by the authentication method. Stored in .userInfo.
+@property(strong,readonly,nonatomic) NSArray<NSURL *> *clientCertificateURLs; //!< URLs of the servers that .clientCertificate may be provided to: the account's server and its login server
+- (nullable OCClientCertificate *)clientCertificateForProtectionSpace:(NSURLProtectionSpace *)protectionSpace; //!< Returns .clientCertificate if the server asking for it is one of .clientCertificateURLs
+
+- (void)adoptConnectionSettingsFrom:(OCBookmark *)sourceBookmark; //!< Copies client certificate, login server URLs and custom HTTP headers from another bookmark. To be used for temporary bookmarks connecting to the same server.
+
 #pragma mark - Creation
 + (instancetype)bookmarkForURL:(NSURL *)url; //!< Creates a bookmark for the OpenCloud server with the specified URL.
 
@@ -111,6 +121,9 @@ extern OCBookmarkUserInfoKey OCBookmarkUserInfoKeyCustomHTTPHeaderName2; //!< .u
 extern OCBookmarkUserInfoKey OCBookmarkUserInfoKeyCustomHTTPHeaderValue2; //!< .userInfo key with an NSString holding the value of the second custom HTTP header to attach to every request for this account.
 extern OCBookmarkUserInfoKey OCBookmarkUserInfoKeyCustomHTTPHeaderName3; //!< .userInfo key with an NSString holding the name of a third custom HTTP header to attach to every request for this account.
 extern OCBookmarkUserInfoKey OCBookmarkUserInfoKeyCustomHTTPHeaderValue3; //!< .userInfo key with an NSString holding the value of the third custom HTTP header to attach to every request for this account.
+
+extern OCBookmarkUserInfoKey OCBookmarkUserInfoKeyLoginServerURLs; //!< .userInfo key with an NSArray of NSStrings holding the URLs of the login server. Use .loginServerURLs to access them.
+extern OCBookmarkUserInfoKey OCBookmarkUserInfoKeyClientCertificateID; //!< .userInfo key with an NSString holding the ID of the client certificate. Use .clientCertificate to access the certificate.
 
 extern OCBookmarkCapability OCBookmarkCapabilityDrives; //!< This bookmark is drive-based.
 extern OCBookmarkCapability OCBookmarkCapabilityFavorites; //!< This bookmark supports favorites.

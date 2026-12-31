@@ -195,6 +195,32 @@ static OIDCDictKeyPath OIDCKeyPathIsPublicClient			= @"isPublicClient";
 	return ([super tokenRequestAuthorizationHeaderForType:requestType connection:connection]);
 }
 
+- (void)_updateLoginServerURLsForConnection:(OCConnection *)connection
+{
+	// Let the bookmark know which servers are used to log in, as these may differ from the account's server
+	NSMutableOrderedSet<NSURL *> *loginServerURLs = [NSMutableOrderedSet new];
+
+	if ((_webFingerIssuerURL == nil) && (_openIDConfig == nil)) { return; } // Nothing known yet
+
+	if (_webFingerIssuerURL.rootURL != nil)
+	{
+		[loginServerURLs addObject:_webFingerIssuerURL.rootURL];
+	}
+
+	for (NSString *endpoint in @[ @"authorization_endpoint", @"token_endpoint", @"registration_endpoint" ])
+	{
+		NSString *endpointURLString;
+		NSURL *endpointRootURL;
+
+		if (((endpointURLString = OCTypedCast(_openIDConfig[endpoint], NSString)) != nil) && ((endpointRootURL = [NSURL URLWithString:endpointURLString].rootURL) != nil))
+		{
+			[loginServerURLs addObject:endpointRootURL];
+		}
+	}
+
+	connection.bookmark.loginServerURLs = loginServerURLs.array;
+}
+
 - (void)retrieveEndpointInformationForConnection:(OCConnection *)connection options:(nullable OCAuthenticationMethodDetectionOptions)options completionHandler:(nonnull void (^)(NSError * _Nullable))completionHandler
 {
 	NSURL *openidConfigURL;
@@ -233,6 +259,8 @@ static OIDCDictKeyPath OIDCKeyPathIsPublicClient			= @"isPublicClient";
 
 	if (openidConfigURL != nil)
 	{
+		[self _updateLoginServerURLsForConnection:connection];
+
 		OCHTTPRequest *openidConfigRequest = [OCHTTPRequest requestWithURL:openidConfigURL];
 
 		openidConfigRequest.redirectPolicy = OCHTTPRequestRedirectPolicyHandleLocally;
@@ -248,6 +276,8 @@ static OIDCDictKeyPath OIDCKeyPathIsPublicClient			= @"isPublicClient";
 
 			if ((error == nil) && ((self->_openIDConfig = [response bodyConvertedDictionaryFromJSONWithError:&jsonError]) != nil))
 			{
+				[self _updateLoginServerURLsForConnection:connection];
+
 				self.pkce = [OCPKCE new]; // Enable PKCE
 
 				// Skip dynamic client registration if WebFinger provided a client_id
@@ -876,6 +906,8 @@ static OIDCDictKeyPath OIDCKeyPathIsPublicClient			= @"isPublicClient";
 #pragma mark - Requests
 - (void)sendTokenRequestToConnection:(OCConnection *)connection withParameters:(NSDictionary<NSString*,NSString*> *)parameters options:(nullable OCAuthenticationMethodDetectionOptions)options requestType:(OCAuthenticationOAuth2TokenRequestType)requestType completionHandler:(void(^)(NSError *error, NSDictionary *jsonResponseDict, NSData *authenticationData))completionHandler
 {
+	[self _updateLoginServerURLsForConnection:connection];
+
 	[super sendTokenRequestToConnection:connection withParameters:parameters options:options requestType:requestType completionHandler:^(NSError *error, NSDictionary *jsonResponseDict, NSData *authenticationData) {
 		// Force client re-registration in case of an error - but only if the IDP actually responded.
 		if ((error != nil) && !error.isNetworkFailureError && !error.isNetworkTimeoutError)

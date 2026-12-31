@@ -32,6 +32,8 @@
 #import "OCMacros.h"
 #import "OCLockManager.h"
 #import "OCLockRequest.h"
+#import "OCAuthenticationBrowserSessionWebView.h"
+#import "OCClientCertificate.h"
 #import "NSError+OCNetworkFailure.h"
 
 #pragma mark - Internal OA2 keys
@@ -402,7 +404,18 @@ OCAuthenticationMethodAutoRegister
 - (void)generateBookmarkAuthenticationDataWithConnection:(OCConnection *)connection options:(OCAuthenticationMethodBookmarkAuthenticationDataGenerationOptions)options completionHandler:(void(^)(NSError *error, OCAuthenticationMethodIdentifier authenticationMethodIdentifier, NSData *authenticationData))completionHandler
 {
 	if (completionHandler==nil) { return; }
-	
+
+	OCClientCertificate *clientCertificate;
+
+	if ((clientCertificate = connection.bookmark.clientCertificate) != nil)
+	{
+		// Pass client certificate on to the browser session
+		NSMutableDictionary<OCAuthenticationMethodKey, id> *optionsWithClientCertificate = (options != nil) ? [options mutableCopy] : [NSMutableDictionary new];
+		optionsWithClientCertificate[OCAuthenticationMethodClientCertificateKey] = clientCertificate;
+		optionsWithClientCertificate[OCAuthenticationMethodClientCertificateURLsKey] = connection.bookmark.clientCertificateURLs;
+		options = optionsWithClientCertificate;
+	}
+
 	if ((options[OCAuthenticationMethodPresentingViewControllerKey] != nil) && (connection!=nil))
 	{
 		NSURL *authorizationRequestURL;
@@ -582,6 +595,12 @@ OCAuthenticationMethodAutoRegister
 		return (OCAuthenticationBrowserSessionPrivacySharedBySettings);
 	}
 
+	if (options[OCAuthenticationMethodClientCertificateKey] != nil)
+	{
+		// Uses OCAuthenticationBrowserSessionWebView, which is always private
+		return (OCAuthenticationBrowserSessionPrivacyPrivate);
+	}
+
 	NSNumber *prefersEphermalNumber;
 
 	if ((prefersEphermalNumber = OCTypedCast([OCAuthenticationMethod classSettingForOCClassSettingsKey:OCAuthenticationMethodBrowserSessionPrefersEphermal], NSNumber)) != nil)
@@ -622,6 +641,18 @@ OCAuthenticationMethodAutoRegister
 			*authenticationSession = browserSession;
 
 			// Start authentication session
+			authSessionDidStart = [browserSession start];
+		}
+	}
+	else if (options[OCAuthenticationMethodClientCertificateKey] != nil)
+	{
+		// ASWebAuthenticationSession has no access to the app's client certificates, so use an in-app web view
+		OCAuthenticationBrowserSessionWebView *browserSession;
+
+		if ((browserSession = [[OCAuthenticationBrowserSessionWebView alloc] initWithURL:authorizationRequestURL callbackURLScheme:scheme options:options completionHandler:oauth2CompletionHandler]) != nil)
+		{
+			*authenticationSession = browserSession;
+
 			authSessionDidStart = [browserSession start];
 		}
 	}

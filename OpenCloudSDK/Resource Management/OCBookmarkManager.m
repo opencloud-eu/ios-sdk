@@ -22,10 +22,13 @@
 #import "OCDataSourceArray.h"
 #import "OCBookmark+DataItem.h"
 #import "OCVault.h"
+#import "OCClientCertificate.h"
+#import "OCMacros.h"
 
 @implementation OCBookmarkManager
 {
 	OCDataSourceArray *_bookmarksDatasource;
+	NSSet<OCClientCertificateID> *_savedClientCertificateIDs; // IDs of client certificates referenced by the bookmarks last loaded / saved
 }
 
 @synthesize bookmarks = _bookmarks;
@@ -49,6 +52,8 @@
 {
 	if ((self = [super init]) != nil)
 	{
+		_savedClientCertificateIDs = [NSSet new];
+
 		_bookmarks = [NSMutableArray new];
 
 		[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(handleBookmarkUpdatedNotification:) name:OCBookmarkUpdatedNotification object:nil];
@@ -66,6 +71,24 @@
 {
 	[OCIPNotificationCenter.sharedNotificationCenter removeObserver:self forName:OCIPCNotificationNameBookmarkManagerListChanged];
 	[[NSNotificationCenter defaultCenter] removeObserver:self name:OCBookmarkUpdatedNotification object:nil];
+}
+
+#pragma mark - Client certificates
+- (NSSet<OCClientCertificateID> *)_clientCertificateIDsReferencedByBookmarks:(NSArray<OCBookmark *> *)bookmarks
+{
+	NSMutableSet<OCClientCertificateID> *clientCertificateIDs = [NSMutableSet new];
+
+	for (OCBookmark *bookmark in bookmarks)
+	{
+		OCClientCertificateID clientCertificateID;
+
+		if ((clientCertificateID = OCTypedCast((id)bookmark.userInfo[OCBookmarkUserInfoKeyClientCertificateID], NSString)) != nil)
+		{
+			[clientCertificateIDs addObject:clientCertificateID];
+		}
+	}
+
+	return (clientCertificateIDs);
 }
 
 #pragma mark - Bookmark storage
@@ -187,6 +210,8 @@
 					}
 
 					[_bookmarksDatasource setVersionedItems:_bookmarks];
+
+					_savedClientCertificateIDs = [self _clientCertificateIDsReferencedByBookmarks:_bookmarks];
 				}
 			}
 			else
@@ -203,19 +228,37 @@
 
 - (void)saveBookmarks
 {
+	NSError *clientCertificateError = nil;
+
 	@autoreleasepool {
 		@synchronized(self)
 		{
 			if (_bookmarks != nil)
 			{
 				NSData *bookmarkData = nil;
+				NSSet<OCClientCertificateID> *clientCertificateIDs = nil;
 
 				@try
 				{
-					bookmarkData = [NSKeyedArchiver archivedDataWithRootObject:_bookmarks];
+					NSData *archivedBookmarks = [NSKeyedArchiver archivedDataWithRootObject:_bookmarks];
+
+					// Bookmarks can be changed by other threads at any time, so use the certificates referenced by what is actually saved.
+					// Copies of the bookmarks can't be used for this, as they don't include all saved properties.
+					clientCertificateIDs = [self _clientCertificateIDsReferencedByBookmarks:[NSKeyedUnarchiver unarchiveObjectWithData:archivedBookmarks]];
+
+					bookmarkData = archivedBookmarks;
 				}
 				@catch(NSException *exception) {
 					OCLogError(@"Error archiving bookmarks: %@", OCLogPrivate(exception));
+				}
+
+				// Save new client certificates before other processes can see the bookmarks referencing them
+				if ((clientCertificateIDs != nil) && ((clientCertificateError = [OCClientCertificateStore.sharedStore saveClientCertificatesWithIDs:clientCertificateIDs]) != nil))
+				{
+					// Leave the saved bookmarks and certificates as they are, or accounts would be left without certificate on the
+					// next launch. The new certificate can still be used until then - and is saved with the next change.
+					OCLogError(@"Bookmarks not saved because a client certificate couldn't be saved: %@", clientCertificateError);
+					bookmarkData = nil;
 				}
 
 				for (OCBookmark *bookmark in _bookmarks)
@@ -228,12 +271,29 @@
 					}
 				}
 
-				[bookmarkData writeToURL:self.bookmarkStoreURL atomically:YES];
+				if ((bookmarkData != nil) && [bookmarkData writeToURL:self.bookmarkStoreURL atomically:YES])
+				{
+					// Remove client certificates of removed accounts - and those that have been replaced or removed
+					NSMutableSet<OCClientCertificateID> *unusedClientCertificateIDs = [NSMutableSet setWithSet:_savedClientCertificateIDs];
+
+					[unusedClientCertificateIDs minusSet:clientCertificateIDs];
+
+					if (unusedClientCertificateIDs.count > 0)
+					{
+						[OCClientCertificateStore.sharedStore removeClientCertificatesWithIDs:unusedClientCertificateIDs];
+					}
+
+					_savedClientCertificateIDs = clientCertificateIDs;
+				}
 			}
 		}
 	}
 
-	[self postRemoteChangeNotification];
+	if (clientCertificateError == nil)
+	{
+		[self postRemoteChangeNotification];
+	}
+
 	[self postLocalChangeNotification];
 }
 

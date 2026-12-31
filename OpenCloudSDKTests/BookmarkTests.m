@@ -176,6 +176,21 @@
 	XCTAssertEqualObjects(bookmark.userInfo[OCBookmarkUserInfoKeyCustomHTTPHeaderName], @"X-Test");
 }
 
+- (void)testLoginServerURLsDoNotChangeUserInfoInUse
+{
+	// Set during token refreshes, while other threads can be reading or archiving the existing dictionary
+	OCBookmark *bookmark = [OCBookmark bookmarkForURL:[NSURL URLWithString:@"https://localhost/"]];
+	bookmark.userInfo[OCBookmarkUserInfoKeyCustomHTTPHeaderName] = @"X-Test";
+
+	NSDictionary *userInfoInUse = bookmark.userInfo;
+
+	bookmark.loginServerURLs = @[ [NSURL URLWithString:@"https://login.example.com/"] ];
+
+	XCTAssertNil(userInfoInUse[OCBookmarkUserInfoKeyLoginServerURLs]);
+	XCTAssertNotNil(bookmark.userInfo[OCBookmarkUserInfoKeyLoginServerURLs]);
+	XCTAssertEqualObjects(bookmark.userInfo[OCBookmarkUserInfoKeyCustomHTTPHeaderName], @"X-Test");
+}
+
 - (void)testCopyDoesNotShareUserInfo
 {
 	OCBookmark *bookmark = [OCBookmark bookmarkForURL:[NSURL URLWithString:@"https://localhost/"]];

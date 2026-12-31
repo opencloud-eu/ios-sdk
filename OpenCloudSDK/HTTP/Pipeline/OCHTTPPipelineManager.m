@@ -261,6 +261,11 @@
 	return (sessionConfiguration);
 }
 
++ (OCHTTPPipelineID)ephermalPipelineIDForClientCertificate:(OCClientCertificate *)clientCertificate
+{
+	return ((clientCertificate != nil) ? [OCHTTPPipelineIDEphermal stringByAppendingFormat:@".%@", clientCertificate.identifier] : OCHTTPPipelineIDEphermal);
+}
+
 - (nullable OCHTTPPipeline *)buildPipelineForIdentifier:(OCHTTPPipelineID)pipelineID
 {
 	OCHTTPPipeline *pipeline = nil;
@@ -268,7 +273,7 @@
 	NSURLSessionConfiguration *sessionConfiguration = nil;
 
 	if ([pipelineID isEqual:OCHTTPPipelineIDLocal] ||
-	    [pipelineID isEqual:OCHTTPPipelineIDEphermal])
+	    [pipelineID hasPrefix:OCHTTPPipelineIDEphermal])
 	{
 		sessionConfiguration = [NSURLSessionConfiguration ephemeralSessionConfiguration];
 
@@ -284,7 +289,7 @@
 		backend = self.backend;
 	}
 
-	if ([pipelineID isEqual:OCHTTPPipelineIDEphermal])
+	if ([pipelineID hasPrefix:OCHTTPPipelineIDEphermal])
 	{
 		backend = self.ephermalBackend;
 	}

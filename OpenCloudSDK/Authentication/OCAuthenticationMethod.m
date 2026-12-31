@@ -399,6 +399,8 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCAuthenticationMethod)
 OCAuthenticationMethodKey OCAuthenticationMethodUsernameKey = @"username";
 OCAuthenticationMethodKey OCAuthenticationMethodPassphraseKey = @"passphrase";
 OCAuthenticationMethodKey OCAuthenticationMethodPresentingViewControllerKey = @"presentingViewController";
+OCAuthenticationMethodKey OCAuthenticationMethodClientCertificateKey = @"clientCertificate";
+OCAuthenticationMethodKey OCAuthenticationMethodClientCertificateURLsKey = @"clientCertificateURLs";
 OCAuthenticationMethodKey OCAuthenticationMethodAllowURLProtocolUpgradesKey = @"allowURLProtocolUpgrades";
 OCAuthenticationMethodKey OCAuthenticationMethodRequiredUsernameKey = @"requiredUsername";
 OCAuthenticationMethodKey OCAuthenticationMethodWebFingerAccountLookupURLKey = @"webFingerAccountLookupURL";

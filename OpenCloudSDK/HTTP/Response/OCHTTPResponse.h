@@ -19,6 +19,7 @@
 #import <Foundation/Foundation.h>
 #import "OCHTTPTypes.h"
 #import "OCCertificate.h"
+#import "OCClientCertificate.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -39,6 +40,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property(strong,nullable) OCCertificate *certificate;		//!< The certificate served by the server
 @property(assign) OCCertificateValidationResult certificateValidationResult; //!< The result of the validation of the certificate (if any). OCCertificateValidationResultNone if no validation has been performed yet.
 @property(strong,nullable) NSError *certificateValidationError; //!< Any error that occured during validation of the certificate (if any).
+
+@property(assign) OCClientCertificateStatus clientCertificateStatus; //!< Whether the server asked for a client certificate while performing the request - and if one was provided. Not persisted.
 
 @property(strong,nullable) OCHTTPStatus *status;		//!< The HTTP status returned by the server
 @property(strong,nullable) OCHTTPStaticHeaderFields headerFields;//!< All HTTP header fields
