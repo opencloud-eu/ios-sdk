@@ -154,6 +154,28 @@
 }
 
 
+- (void)testReplacingValuesWhileUserInfoIsRead
+{
+	// Editing an account replaces the values of a bookmark that requests read .userInfo from at the same time
+	OCBookmark *bookmark = [OCBookmark bookmarkForURL:[NSURL URLWithString:@"https://localhost/"]];
+	OCBookmark *editedBookmark = [bookmark copy];
+
+	editedBookmark.userInfo[OCBookmarkUserInfoKeyCustomHTTPHeaderName] = @"X-Test";
+
+	dispatch_apply(200000, dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^(size_t i) {
+		if ((i % 4) == 0)
+		{
+			[bookmark setValuesFrom:editedBookmark];
+		}
+		else
+		{
+			(void)[bookmark.userInfo[OCBookmarkUserInfoKeyCustomHTTPHeaderName] description];
+		}
+	});
+
+	XCTAssertEqualObjects(bookmark.userInfo[OCBookmarkUserInfoKeyCustomHTTPHeaderName], @"X-Test");
+}
+
 - (void)testCopyDoesNotShareUserInfo
 {
 	OCBookmark *bookmark = [OCBookmark bookmarkForURL:[NSURL URLWithString:@"https://localhost/"]];

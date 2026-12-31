@@ -454,7 +454,10 @@
 
 	_userDisplayName = sourceBookmark->_userDisplayName;
 
-	_userInfo = [sourceBookmark.userInfo mutableCopy]; // Must not be shared, or changes to a copy (f.ex. while editing) would also change the original
+	@synchronized(self) // same lock as the -userInfo getter, which is read for every request
+	{
+		_userInfo = [sourceBookmark.userInfo mutableCopy]; // Must not be shared, or changes to a copy (f.ex. while editing) would also change the original
+	}
 }
 
 - (void)refreshValuesFrom:(OCBookmark *)sourceBookmark
@@ -591,9 +594,11 @@
 	[coder encodeObject:_userDisplayName forKey:@"userDisplayName"];
 	[coder encodeObject:_user forKey:@"user"];
 
-	if (_userInfo.count > 0)
+	NSDictionary<OCBookmarkUserInfoKey, id<NSObject,NSSecureCoding>> *userInfo = self.userInfo; // Can be replaced while encoding
+
+	if (userInfo.count > 0)
 	{
-		[coder encodeObject:_userInfo forKey:@"userInfo"];
+		[coder encodeObject:userInfo forKey:@"userInfo"];
 	}
 
 	// _authenticationData is not stored in the bookmark
