@@ -154,4 +154,16 @@
 }
 
 
+- (void)testCopyDoesNotShareUserInfo
+{
+	OCBookmark *bookmark = [OCBookmark bookmarkForURL:[NSURL URLWithString:@"https://localhost/"]];
+	bookmark.userInfo[OCBookmarkUserInfoKeyCustomHTTPHeaderName] = @"X-Original";
+
+	OCBookmark *editedBookmark = [bookmark copy];
+	XCTAssertEqualObjects(editedBookmark.userInfo[OCBookmarkUserInfoKeyCustomHTTPHeaderName], @"X-Original");
+
+	editedBookmark.userInfo[OCBookmarkUserInfoKeyCustomHTTPHeaderName] = @"X-Edited";
+	XCTAssertEqualObjects(bookmark.userInfo[OCBookmarkUserInfoKeyCustomHTTPHeaderName], @"X-Original");
+}
+
 @end

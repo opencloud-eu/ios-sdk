@@ -454,7 +454,7 @@
 
 	_userDisplayName = sourceBookmark->_userDisplayName;
 
-	_userInfo = sourceBookmark.userInfo;
+	_userInfo = [sourceBookmark.userInfo mutableCopy]; // Must not be shared, or changes to a copy (f.ex. while editing) would also change the original
 }
 
 - (void)refreshValuesFrom:(OCBookmark *)sourceBookmark
