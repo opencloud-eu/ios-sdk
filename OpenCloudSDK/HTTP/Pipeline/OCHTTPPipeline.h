@@ -22,6 +22,7 @@
 #import "OCHTTPCookieStorage.h"
 #import "OCProgress.h"
 #import "OCCertificate.h"
+#import "OCClientCertificate.h"
 #import "OCClassSettings.h"
 #import "OCLogTag.h"
 
@@ -60,6 +61,10 @@ NS_ASSUME_NONNULL_BEGIN
 
 @optional
 - (OCHTTPRequestInstruction)pipeline:(OCHTTPPipeline *)pipeline instructionForFinishedTask:(OCHTTPPipelineTask *)task instruction:(OCHTTPRequestInstruction)inInstruction error:(nullable NSError *)error;
+
+#pragma mark - Client certificates
+@optional
+- (nullable OCClientCertificate *)clientCertificateForPipeline:(OCHTTPPipeline *)pipeline protectionSpace:(NSURLProtectionSpace *)protectionSpace; //!< Client certificate to authenticate with to the server described by protectionSpace. Return nil for servers that the certificate isn't meant for.
 
 #pragma mark - Mocking
 @optional

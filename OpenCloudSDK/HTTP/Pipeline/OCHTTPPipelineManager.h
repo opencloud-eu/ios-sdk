@@ -41,6 +41,7 @@ typedef void(^OCHTTPPipelineManagerRequestCompletionHandler)(OCHTTPPipeline * _N
 + (void)setupPersistentPipelines; //!< Makes sure that the pipelines OCHTTPPipelineIDLocal and OCHTTPPipelineIDBackground stay around for the lifetime of the process.
 
 #pragma mark - Requesting and returning pipelines
++ (OCHTTPPipelineID)ephermalPipelineIDForClientCertificate:(nullable OCClientCertificate *)clientCertificate; //!< Returns the ID of the ephermal pipeline to use with a client certificate. Servers ask for certificates only once per network connection, so using separate pipelines makes sure that no connection authenticated with another certificate is reused.
 - (void)requestPipelineWithIdentifier:(OCHTTPPipelineID)pipelineID completionHandler:(OCHTTPPipelineManagerRequestCompletionHandler)completionHandler; //!< Request the pipeline with the provided identifier to start using it
 - (void)returnPipelineWithIdentifier:(OCHTTPPipelineID)pipelineID completionHandler:(nullable dispatch_block_t)completionHandler; //!< Return the pipeline with the provided identifier to stop using it
 

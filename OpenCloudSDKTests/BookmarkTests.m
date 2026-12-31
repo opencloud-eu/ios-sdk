@@ -154,4 +154,53 @@
 }
 
 
+- (void)testReplacingValuesWhileUserInfoIsRead
+{
+	// Editing an account replaces the values of a bookmark that requests read .userInfo from at the same time
+	OCBookmark *bookmark = [OCBookmark bookmarkForURL:[NSURL URLWithString:@"https://localhost/"]];
+	OCBookmark *editedBookmark = [bookmark copy];
+
+	editedBookmark.userInfo[OCBookmarkUserInfoKeyCustomHTTPHeaderName] = @"X-Test";
+
+	dispatch_apply(200000, dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^(size_t i) {
+		if ((i % 4) == 0)
+		{
+			[bookmark setValuesFrom:editedBookmark];
+		}
+		else
+		{
+			(void)[bookmark.userInfo[OCBookmarkUserInfoKeyCustomHTTPHeaderName] description];
+		}
+	});
+
+	XCTAssertEqualObjects(bookmark.userInfo[OCBookmarkUserInfoKeyCustomHTTPHeaderName], @"X-Test");
+}
+
+- (void)testLoginServerURLsDoNotChangeUserInfoInUse
+{
+	// Set during token refreshes, while other threads can be reading or archiving the existing dictionary
+	OCBookmark *bookmark = [OCBookmark bookmarkForURL:[NSURL URLWithString:@"https://localhost/"]];
+	bookmark.userInfo[OCBookmarkUserInfoKeyCustomHTTPHeaderName] = @"X-Test";
+
+	NSDictionary *userInfoInUse = bookmark.userInfo;
+
+	bookmark.loginServerURLs = @[ [NSURL URLWithString:@"https://login.example.com/"] ];
+
+	XCTAssertNil(userInfoInUse[OCBookmarkUserInfoKeyLoginServerURLs]);
+	XCTAssertNotNil(bookmark.userInfo[OCBookmarkUserInfoKeyLoginServerURLs]);
+	XCTAssertEqualObjects(bookmark.userInfo[OCBookmarkUserInfoKeyCustomHTTPHeaderName], @"X-Test");
+}
+
+- (void)testCopyDoesNotShareUserInfo
+{
+	OCBookmark *bookmark = [OCBookmark bookmarkForURL:[NSURL URLWithString:@"https://localhost/"]];
+	bookmark.userInfo[OCBookmarkUserInfoKeyCustomHTTPHeaderName] = @"X-Original";
+
+	OCBookmark *editedBookmark = [bookmark copy];
+	XCTAssertEqualObjects(editedBookmark.userInfo[OCBookmarkUserInfoKeyCustomHTTPHeaderName], @"X-Original");
+
+	editedBookmark.userInfo[OCBookmarkUserInfoKeyCustomHTTPHeaderName] = @"X-Edited";
+	XCTAssertEqualObjects(bookmark.userInfo[OCBookmarkUserInfoKeyCustomHTTPHeaderName], @"X-Original");
+}
+
 @end

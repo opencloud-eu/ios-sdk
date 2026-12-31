@@ -408,6 +408,22 @@ static NSString *OCErrorIssueKey = @"OCErrorIssue";
 				case OCErrorResponseWithNamelessItem:
 					unlocalizedString = @"Nameless item in WebDAV response rejected.";
 				break;
+
+				case OCErrorClientCertificateInvalid:
+					unlocalizedString = @"The file doesn't contain a usable client certificate with private key.";
+				break;
+
+				case OCErrorClientCertificatePassphraseIncorrect:
+					unlocalizedString = @"The password for the client certificate is incorrect.";
+				break;
+
+				case OCErrorClientCertificateRequired:
+					unlocalizedString = @"The server requires a client certificate. Please add one in the connection settings of the account.";
+				break;
+
+				case OCErrorClientCertificateRejected:
+					unlocalizedString = @"The server didn't accept the client certificate. Please check the certificate in the connection settings of the account.";
+				break;
 			}
 		}
 	}

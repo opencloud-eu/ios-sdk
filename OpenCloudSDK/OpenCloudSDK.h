@@ -54,6 +54,7 @@ FOUNDATION_EXPORT const unsigned char OpenCloudSDKVersionString[];
 #import <OpenCloudSDK/OCCertificateRuleChecker.h>
 #import <OpenCloudSDK/OCCertificateStore.h>
 #import <OpenCloudSDK/OCCertificateStoreRecord.h>
+#import <OpenCloudSDK/OCClientCertificate.h>
 
 #import <OpenCloudSDK/OCClassSetting.h>
 #import <OpenCloudSDK/OCClassSettings.h>
@@ -118,6 +119,7 @@ FOUNDATION_EXPORT const unsigned char OpenCloudSDKVersionString[];
 
 #import <OpenCloudSDK/OCAuthenticationBrowserSession.h>
 #import <OpenCloudSDK/OCAuthenticationBrowserSessionCustomScheme.h>
+#import <OpenCloudSDK/OCAuthenticationBrowserSessionWebView.h>
 
 #import <OpenCloudSDK/OCConnection.h>
 #import <OpenCloudSDK/OCCapabilities.h>

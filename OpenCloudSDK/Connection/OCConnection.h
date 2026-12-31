@@ -120,6 +120,7 @@ NS_ASSUME_NONNULL_BEGIN
 {
 	OCBookmark *_bookmark;
 	OCAuthenticationMethod *_authenticationMethod;
+	NSArray<NSURL *> *_setupClientCertificateURLs; // Overrides bookmark.clientCertificateURLs while bookmark.url is temporarily changed during setup
 
 	OCChecksumAlgorithmIdentifier _preferredChecksumAlgorithm;
 

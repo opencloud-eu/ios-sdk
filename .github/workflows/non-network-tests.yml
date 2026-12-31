@@ -37,6 +37,7 @@ jobs:
             # ---- running: ----
             -only-testing:OpenCloudSDKTests/BookmarkTests
             -only-testing:OpenCloudSDKTests/ChecksumTests
+            -only-testing:OpenCloudSDKTests/ClientCertificateTests
             -only-testing:OpenCloudSDKTests/DAVRawResponseTests
             -only-testing:OpenCloudSDKTests/DataSourceTests
             -only-testing:OpenCloudSDKTests/DatabaseTests

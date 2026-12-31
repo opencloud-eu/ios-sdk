@@ -533,7 +533,7 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 - (void)spinUpPipelines
 {
 	OCSyncExec(waitForPipelines, {
-		[OCHTTPPipelineManager.sharedPipelineManager requestPipelineWithIdentifier:OCHTTPPipelineIDEphermal completionHandler:^(OCHTTPPipeline * _Nullable pipeline, NSError * _Nullable error) {
+		[OCHTTPPipelineManager.sharedPipelineManager requestPipelineWithIdentifier:[OCHTTPPipelineManager ephermalPipelineIDForClientCertificate:self.bookmark.clientCertificate] completionHandler:^(OCHTTPPipeline * _Nullable pipeline, NSError * _Nullable error) {
 			self->_ephermalPipeline = pipeline;
 
 			OCLogDebug(@"Retrieved ephermal pipeline %@ with error=%@", pipeline, error);
@@ -868,6 +868,19 @@ INCLUDE_IN_CLASS_SETTINGS_SNAPSHOTS(OCConnection)
 	}
 
 	return (YES);
+}
+
+#pragma mark - Client certificate
+- (OCClientCertificate *)clientCertificateForPipeline:(OCHTTPPipeline *)pipeline protectionSpace:(NSURLProtectionSpace *)protectionSpace
+{
+	NSArray<NSURL *> *setupClientCertificateURLs;
+
+	if ((setupClientCertificateURLs = _setupClientCertificateURLs) != nil)
+	{
+		return ([OCClientCertificate protectionSpace:protectionSpace matchesAnyOfURLs:setupClientCertificateURLs] ? self.bookmark.clientCertificate : nil);
+	}
+
+	return ([self.bookmark clientCertificateForProtectionSpace:protectionSpace]);
 }
 
 #pragma mark - Status policies

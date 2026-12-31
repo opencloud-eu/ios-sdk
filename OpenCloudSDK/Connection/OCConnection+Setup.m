@@ -79,6 +79,11 @@
 	NSString *webFingerClientID = nil;
 	NSString *webFingerScope = nil;
 
+	NSMutableDictionary<NSString *, NSNumber *> *clientCertificateStatusByServer = [NSMutableDictionary new];
+
+	// Forget the login server of a previous URL
+	_bookmark.loginServerURLs = nil;
+
 	// Tools
 	void (^AddIssue)(OCIssue *issue) = ^(OCIssue *issue) {
 		@synchronized(self)
@@ -178,6 +183,36 @@
 		};
 
 		error = [self sendSynchronousRequest:request];
+
+		// Provide a helpful error if the server didn't let us through because of the client certificate
+		OCClientCertificateStatus clientCertificateStatus = request.httpResponse.clientCertificateStatus;
+		NSString *server = request.url.rootURL.absoluteString.lowercaseString;
+		BOOL connectionReused = NO;
+
+		if (server != nil)
+		{
+			if (clientCertificateStatus != OCClientCertificateStatusNotRequested)
+			{
+				clientCertificateStatusByServer[server] = @(clientCertificateStatus);
+			}
+			else if (clientCertificateStatusByServer[server] != nil)
+			{
+				// Servers only ask once per connection, so use what's known from previous requests
+				clientCertificateStatus = clientCertificateStatusByServer[server].integerValue;
+				connectionReused = YES;
+			}
+		}
+
+		if (clientCertificateStatus != OCClientCertificateStatusNotRequested)
+		{
+			OCHTTPStatusCode statusCode = request.httpResponse.status.code;
+
+			if ((!connectionReused && [error.domain isEqual:NSURLErrorDomain] && (error.code == NSURLErrorNetworkConnectionLost)) || // TLS 1.3 servers appear to just drop the connection
+			    ((error == nil) && ((statusCode == OCHTTPStatusCodeBAD_REQUEST) || (statusCode == OCHTTPStatusCodeFORBIDDEN)))) // Status codes used by nginx (400) and Apache (403)
+			{
+				error = (clientCertificateStatus == OCClientCertificateStatusProvided) ? OCError(OCErrorClientCertificateRejected) : OCError(OCErrorClientCertificateRequired);
+			}
+		}
 
 		requestCount++;
 
@@ -501,6 +536,7 @@
 												completed = YES; // Skip status.php check step
 												webFingerAccountInfoURL = webFingerAccountMeURL;
 												webFingerAlternativeIDPBaseURL = successURL; 
+												_bookmark.loginServerURLs = @[ successURL ];
 												refererForIDPURL = url;
 												break;
 											}
@@ -704,6 +740,9 @@
 				
 				NSURL *savedBookmarkURL = _bookmark.url; // Save original bookmark URL
 
+				// successURL can be the target of a redirect that the user hasn't approved yet, so don't provide the client certificate to it
+				_setupClientCertificateURLs = _bookmark.clientCertificateURLs;
+
 				do
 				{
 					dispatch_group_enter(waitForSupportedAuthenticationMethodsGroup);
@@ -752,6 +791,7 @@
 				}while ((supportedAuthError != nil) && [supportedAuthError isOCErrorWithCode:OCErrorAuthorizationRedirect] && (successURL!=nil));
 
 				_bookmark.url = savedBookmarkURL; // Restore bookmark URL
+				_setupClientCertificateURLs = nil;
 			}
 		}
 

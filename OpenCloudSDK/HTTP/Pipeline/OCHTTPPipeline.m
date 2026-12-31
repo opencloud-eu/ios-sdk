@@ -34,6 +34,7 @@
 #import "OCCellularManager.h"
 #import "OCNetworkMonitor.h"
 #import "OCHTTPPolicyManager.h"
+#import "OCBookmarkManager.h"
 #import "OCHTTPRequest+Stream.h"
 #import "NSURLSessionTask+Debug.h"
 #import "NSURLSessionTaskMetrics+OCCompactSummary.h"
@@ -2235,7 +2236,7 @@
 			OCHTTPResponse *response = [task responseFromURLSessionTask:urlSessionTask];
 
 			response.requestID = task.request.identifier;
-			response.httpError = error;
+			response.httpError = [self _errorForClientCertificateStatus:response.clientCertificateStatus error:error];
 
 			[self finishedTask:task withResponse:response];
 		}
@@ -2448,6 +2449,30 @@
 			completionHandler(NSURLSessionAuthChallengeCancelAuthenticationChallenge, nil);
 		}
 	}
+	else if ([challenge.protectionSpace.authenticationMethod isEqual:NSURLAuthenticationMethodClientCertificate])
+	{
+		// Handle client certificate requests (mTLS)
+		NSError *dbError = nil;
+		OCHTTPPipelineTask *task = [self.backend retrieveTaskForPipeline:self URLSession:session task:urlSessionTask error:&dbError];
+		OCClientCertificate *clientCertificate = [self _clientCertificateForPartitionID:task.partitionID protectionSpace:challenge.protectionSpace];
+
+		OCLogDebug(@"Task [%@]: server requests client certificate, providing %@", urlSessionTask.requestIdentityDescription, clientCertificate);
+
+		if (task != nil)
+		{
+			[task responseFromURLSessionTask:urlSessionTask].clientCertificateStatus = (clientCertificate != nil) ? OCClientCertificateStatusProvided : OCClientCertificateStatusMissing;
+		}
+
+		if (clientCertificate != nil)
+		{
+			completionHandler(NSURLSessionAuthChallengeUseCredential, clientCertificate.credential);
+		}
+		else
+		{
+			// Continue without certificate, as servers can also request them optionally
+			completionHandler(NSURLSessionAuthChallengePerformDefaultHandling, nil);
+		}
+	}
 	else
 	{
 		// All other challenges
@@ -2455,6 +2480,67 @@
 	}
 }
 
+
+#pragma mark - Client certificates
+- (nullable OCClientCertificate *)_clientCertificateForPartitionID:(nullable OCHTTPPipelinePartitionID)partitionID protectionSpace:(NSURLProtectionSpace *)protectionSpace
+{
+	id<OCHTTPPipelinePartitionHandler> partitionHandler;
+
+	if (partitionID == nil) { return (nil); }
+
+	if ((partitionHandler = [self partitionHandlerForPartitionID:partitionID]) != nil)
+	{
+		if ([partitionHandler respondsToSelector:@selector(clientCertificateForPipeline:protectionSpace:)])
+		{
+			return ([partitionHandler clientCertificateForPipeline:self protectionSpace:protectionSpace]);
+		}
+
+		return (nil);
+	}
+
+	// No partition handler attached (f.ex. background transfers continuing after an app launch): the partition ID is the bookmark's UUID
+	return ([[OCBookmarkManager.sharedBookmarkManager bookmarkForUUIDString:partitionID] clientCertificateForProtectionSpace:protectionSpace]);
+}
+
+- (NSError *)_errorForClientCertificateStatus:(OCClientCertificateStatus)clientCertificateStatus error:(NSError *)error
+{
+	if (![error.domain isEqual:NSURLErrorDomain]) { return (error); }
+
+	// NSURLErrorNetworkConnectionLost is not handled here, although it's what a missing or rejected certificate results in with
+	// TLS 1.3: it can't be told apart from an actual loss of the connection, which must remain recognizable as such for requests
+	// to be retried or resumed. During account setup, where a clear error matters most, OCConnection+Setup takes care of it.
+	switch (clientCertificateStatus)
+	{
+		case OCClientCertificateStatusMissing:
+			switch (error.code)
+			{
+				case NSURLErrorSecureConnectionFailed:
+				case NSURLErrorClientCertificateRequired:
+				case NSURLErrorClientCertificateRejected:
+					OCLogError(@"Request failed because of missing client certificate: %@", error);
+					return (OCError(OCErrorClientCertificateRequired));
+				break;
+			}
+		break;
+
+		case OCClientCertificateStatusProvided:
+			switch (error.code)
+			{
+				case NSURLErrorSecureConnectionFailed:
+				case NSURLErrorClientCertificateRequired:
+				case NSURLErrorClientCertificateRejected:
+					OCLogError(@"Request failed because of rejected client certificate: %@", error);
+					return (OCError(OCErrorClientCertificateRejected));
+				break;
+			}
+		break;
+
+		case OCClientCertificateStatusNotRequested:
+		break;
+	}
+
+	return (error);
+}
 
 #pragma mark - NSURLSessionDataDelegate
 - (void)URLSession:(NSURLSession *)session dataTask:(NSURLSessionDataTask *)urlSessionDataTask didReceiveData:(NSData *)data
